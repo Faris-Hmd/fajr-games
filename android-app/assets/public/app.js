@@ -189,6 +189,7 @@
   function setSoloStep(step) {
     state.soloStep = step;
     document.getElementById('tabPaneSolo')?.setAttribute('data-step', step);
+    document.getElementById('viewHome')?.setAttribute('data-solo-step', step);
     const sub = document.getElementById('soloSelectedGameSub');
     if (sub) sub.textContent = step === 'setup' ? ((GAME_META[state.selectedGame] || GAME_META.words).full) : 'اختر لعبتك';
     document.querySelector('#tabPaneSolo .solo-scroll-body')?.scrollTo?.(0, 0);

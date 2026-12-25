@@ -5023,3 +5023,469 @@ body.neon-fullscreen .game-top-row .game-exit-btn {
   border: 1.5px solid var(--team-accent) !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36) !important;
 }
+
+/* ============================================================================
+   v53 SOLO PLAY (دبابات 3D) — WARM METALLIC MILITARY DESERT UI
+   Uses public/assets/ui/solo-menu/* from Google Drive
+   ============================================================================ */
+.solo-header-crest {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  opacity: 0.9;
+}
+
+/* Full-screen dark military camo background + dark vignette for crisp foreground */
+#viewHome[data-pane="solo"][data-game="neon"][data-solo-step="setup"],
+#viewHome[data-pane="solo"][data-game="neon"][data-solo-step="setup"] .home-bg-layer {
+  background-color: #101c15 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 34%, rgba(16, 26, 20, 0.14) 0%, rgba(5, 11, 8, 0.70) 100%),
+    linear-gradient(180deg, rgba(8, 16, 12, 0.45) 0%, rgba(8, 16, 12, 0.14) 24%, rgba(7, 14, 10, 0.30) 80%, rgba(5, 10, 8, 0.78) 100%),
+    url(assets/ui/solo-menu/bg_camo_dark.jpg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+#viewHome[data-pane="solo"][data-game="neon"][data-solo-step="setup"] .home-bg-layer::after {
+  background: radial-gradient(circle at 50% 28%, rgba(244, 198, 92, 0.08) 0%, transparent 62%) !important;
+}
+#viewHome[data-pane="solo"][data-game="neon"][data-solo-step="setup"] #bgFloatingDecor {
+  display: none !important;
+}
+#viewHome[data-pane="solo"][data-game="neon"][data-solo-step="setup"] .solo-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Header: warm gold/amber title, dark-green gold-bordered back pill, crest & gold divider */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .solo-military-header {
+  position: relative;
+  padding: max(10px, env(safe-area-inset-top)) 14px 12px !important;
+  background: linear-gradient(180deg, rgba(16, 30, 22, 0.86) 0%, rgba(16, 30, 22, 0.45) 100%) !important;
+  border-bottom: none !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .solo-military-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(212, 166, 74, 0.18) 0%, #d4a64a 25%, #ffe699 50%, #d4a64a 75%, rgba(212, 166, 74, 0.18) 100%);
+  box-shadow: 0 1px 8px rgba(234, 185, 73, 0.38);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .solo-header-crest {
+  display: flex;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .subpane-title-group h2 {
+  font-size: 1.32rem !important;
+  font-weight: 900 !important;
+  background: linear-gradient(180deg, #fff1b8 0%, #f1c154 58%, #c98a26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.78));
+  line-height: 1.2;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .subpane-game-sub {
+  color: #c8bfa1 !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloBackBtn {
+  padding: 6px 13px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #2b4535 0%, #17291f 100%) !important;
+  border: 1.5px solid #cba04c !important;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 186, 0.25), 0 3px 10px rgba(0, 0, 0, 0.45) !important;
+  color: #f6d57c !important;
+  gap: 5px;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloBackBtn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Game Hero Card ("دبابات 3D") with desert firing tank banner */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon {
+  position: relative;
+  overflow: hidden;
+  min-height: 136px !important;
+  margin: 12px 14px 4px !important;
+  padding: 14px 16px !important;
+  border-radius: 16px !important;
+  background-image: url(assets/ui/solo-menu/banner_tank_desert.jpg) !important;
+  background-size: cover !important;
+  background-position: left center !important;
+  background-repeat: no-repeat !important;
+  border: 1.5px solid rgba(218, 178, 96, 0.78) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 244, 198, 0.22), 0 10px 26px rgba(0, 0, 0, 0.52) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg,
+    rgba(18, 39, 29, 0.96) 0%,
+    rgba(20, 42, 31, 0.88) 38%,
+    rgba(20, 42, 31, 0.34) 60%,
+    rgba(20, 42, 31, 0.0) 80%) !important;
+  pointer-events: none;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon .gb-info {
+  max-width: 56% !important;
+  gap: 5px !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon .gb-title {
+  font-size: 1.24rem !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.72);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon .gb-desc {
+  font-size: 0.74rem !important;
+  line-height: 1.38 !important;
+  color: #d6dfd2 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon .gs-change {
+  margin-top: 6px !important;
+  padding: 6px 14px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #fae08c 0%, #e1a63b 58%, #b97a1c 100%) !important;
+  color: #241302 !important;
+  border: 1.2px solid #fff0b8 !important;
+  box-shadow: 0 3px 0 #6e450c, 0 5px 12px rgba(0, 0, 0, 0.42) !important;
+  font-size: 0.78rem !important;
+  font-weight: 900 !important;
+  transition: transform 0.1s ease;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon .gs-change:active {
+  transform: translateY(2px);
+}
+
+/* Decorative Gold Horizontal Divider Lines Flanking Each Section Heading */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-block {
+  border-bottom: none !important;
+  padding: 8px 14px 6px !important;
+  gap: 9px !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100%;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  color: #f3e4bc !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+  letter-spacing: 0.2px;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label::before,
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label::after {
+  content: '';
+  flex: 1 1 0;
+  height: 1.5px;
+  border-radius: 2px;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label::before {
+  background: linear-gradient(90deg, rgba(212, 166, 74, 0) 0%, rgba(218, 178, 96, 0.85) 85%, #ffe699 100%);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label::after {
+  background: linear-gradient(270deg, rgba(212, 166, 74, 0) 0%, rgba(218, 178, 96, 0.85) 85%, #ffe699 100%);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label-diff::before {
+  content: '★★★';
+  flex: 1 1 0;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: #f0be4d;
+  font-size: 0.76rem;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg, rgba(212, 166, 74, 0) 0%, rgba(218, 178, 96, 0.75) 100%) left center / calc(100% - 54px) 1.5px no-repeat;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .option-label-diff::after {
+  content: '★★★';
+  flex: 1 1 0;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  color: #f0be4d;
+  font-size: 0.76rem;
+  letter-spacing: 3px;
+  background: linear-gradient(270deg, rgba(212, 166, 74, 0) 0%, rgba(218, 178, 96, 0.75) 100%) right center / calc(100% - 54px) 1.5px no-repeat;
+}
+
+/* Game Mode Cards ("وضع اللعب") with Medal & Capture Flag Drive Icons */
+.mcc-icon-img {
+  width: 56px !important;
+  height: 56px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  display: grid;
+  place-items: center;
+}
+.mcc-art {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-cards-grid {
+  gap: 10px !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-choice-card {
+  position: relative;
+  min-height: 118px !important;
+  padding: 12px 10px 13px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(38, 66, 54, 0.90) 0%, rgba(20, 40, 32, 0.96) 100%) !important;
+  border: 1.5px solid rgba(176, 158, 114, 0.52) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(10, 22, 17, 0.34),
+    inset 0 0 0 5px rgba(206, 178, 118, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.38) !important;
+  gap: 4px !important;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-choice-card.active {
+  background: linear-gradient(180deg, rgba(164, 116, 44, 0.92) 0%, rgba(96, 62, 18, 0.96) 100%) !important;
+  border: 1.8px solid #f4c65c !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(64, 38, 8, 0.38),
+    inset 0 0 0 5px rgba(255, 228, 148, 0.45),
+    0 0 22px rgba(242, 184, 62, 0.36),
+    0 8px 18px rgba(0, 0, 0, 0.44) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-choice-card .mcc-title {
+  font-size: 0.96rem !important;
+  font-weight: 900 !important;
+  color: #fffdf5 !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-choice-card .mcc-desc {
+  font-size: 0.72rem !important;
+  color: #c2d2c8 !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-choice-card.active .mcc-desc {
+  color: #fce7b2 !important;
+}
+
+/* Player Count ("عدد اللاعبين") — Recessed Metallic Slots + Raised Gold Active Pill with Crown */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloNeonSizeGroup {
+  background: linear-gradient(180deg, rgba(14, 27, 21, 0.92) 0%, rgba(20, 36, 28, 0.88) 100%) !important;
+  border: 1.2px solid rgba(188, 158, 96, 0.36) !important;
+  border-radius: 14px !important;
+  padding: 7px !important;
+  gap: 8px !important;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+  overflow: visible !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloNeonSizeGroup .seg-btn {
+  position: relative;
+  padding: 10px 6px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #20382c 0%, #14261d 100%) !important;
+  border: 1.2px solid rgba(176, 150, 96, 0.44) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45) !important;
+  color: #ede3cb !important;
+  font-size: 1.02rem !important;
+  font-weight: 900 !important;
+  overflow: visible !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloNeonSizeGroup .seg-btn.active {
+  background: linear-gradient(180deg, #ffe799 0%, #eab042 52%, #bd7b1a 100%) !important;
+  border: 1.5px solid #fff3c2 !important;
+  color: #251302 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 3px 0 #73470c,
+    0 0 18px rgba(244, 190, 68, 0.48) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloNeonSizeGroup .seg-btn.active::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 16'%3E%3Cpath d='M2 14L0.5 4.5L8 8.5L14 1.5L20 8.5L27.5 4.5L26 14Z' fill='%23f7c954' stroke='%23633a08' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+/* AI Difficulty ("مستوى الذكاء") — Metallic Cards + Active Gold Glow & Checkmark Badge */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup {
+  gap: 10px !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn {
+  position: relative;
+  min-height: 98px !important;
+  padding: 11px 6px 10px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(36, 62, 50, 0.90) 0%, rgba(19, 36, 29, 0.96) 100%) !important;
+  border: 1.4px solid rgba(176, 158, 114, 0.48) !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(10, 22, 17, 0.34),
+    inset 0 0 0 5px rgba(206, 178, 118, 0.2),
+    0 5px 12px rgba(0, 0, 0, 0.36) !important;
+  gap: 5px !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn strong {
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  color: #fff9e8 !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn .diff-mult {
+  background: rgba(8, 18, 14, 0.66) !important;
+  border: 1px solid rgba(212, 174, 96, 0.32) !important;
+  color: #f3e4bc !important;
+  padding: 2px 10px !important;
+  font-size: 0.72rem !important;
+  font-weight: 800 !important;
+  direction: ltr;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn.active {
+  background: linear-gradient(180deg, rgba(158, 112, 42, 0.92) 0%, rgba(92, 59, 17, 0.96) 100%) !important;
+  border: 1.8px solid #f5c95e !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(64, 38, 8, 0.38),
+    inset 0 0 0 5px rgba(255, 228, 148, 0.44),
+    0 0 20px rgba(242, 184, 62, 0.36),
+    0 8px 16px rgba(0, 0, 0, 0.42) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn.diff-easy.active {
+  background: linear-gradient(180deg, rgba(36, 116, 68, 0.92) 0%, rgba(20, 68, 40, 0.96) 100%) !important;
+  border-color: #86efac !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(10, 42, 24, 0.4),
+    0 0 18px rgba(74, 222, 128, 0.32) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn.diff-pro.active {
+  background: linear-gradient(180deg, rgba(106, 58, 148, 0.92) 0%, rgba(58, 28, 88, 0.96) 100%) !important;
+  border-color: #d8b4fe !important;
+  box-shadow:
+    inset 0 0 0 4px rgba(36, 16, 56, 0.42),
+    0 0 18px rgba(192, 132, 252, 0.34) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloDifficultyGroup .diff-btn.active::after {
+  top: 6px !important;
+  left: 6px !important;
+  width: 21px !important;
+  height: 21px !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+/* Harmonized Military Olive Tank Preview, Map Selector & Reward Strip */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .tank-garage-card {
+  padding: 10px 14px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, rgba(28, 48, 38, 0.92) 0%, rgba(16, 30, 23, 0.95) 100%) !important;
+  border: 1.4px solid rgba(188, 158, 96, 0.46) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 190, 0.14), 0 6px 14px rgba(0, 0, 0, 0.36) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .tank-color-swatches {
+  background: rgba(12, 22, 17, 0.72);
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(188, 158, 96, 0.34);
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .tank-swatch.active {
+  box-shadow: 0 0 0 2px #ffe496, 0 0 10px rgba(244, 190, 68, 0.55) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .arena-thumb-card {
+  border-radius: 12px !important;
+  background: rgba(20, 36, 28, 0.90) !important;
+  border: 1.4px solid rgba(176, 152, 102, 0.42) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .arena-thumb-card.active {
+  border: 1.8px solid #f4c65c !important;
+  background: linear-gradient(180deg, rgba(146, 102, 36, 0.85), rgba(84, 54, 16, 0.92)) !important;
+  box-shadow: 0 0 16px rgba(242, 184, 62, 0.35) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .solo-reward-banner {
+  background: linear-gradient(120deg, rgba(32, 54, 42, 0.90), rgba(16, 30, 23, 0.95)) !important;
+  border: 1.4px solid rgba(202, 166, 94, 0.48) !important;
+  margin: 8px 14px 12px !important;
+}
+
+/* Primary Start Button ("ابدأ اللعب") using btn_gold_play.png + press feedback */
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .solo-sticky-footer {
+  background: linear-gradient(180deg, rgba(10, 18, 14, 0) 0%, rgba(10, 18, 14, 0.92) 26%, rgba(8, 15, 11, 0.98) 100%) !important;
+  border-top: none !important;
+  padding: 10px 14px max(12px, env(safe-area-inset-bottom)) !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #btnPlaySolo {
+  position: relative;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-height: 60px !important;
+  padding: 12px 20px 16px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: url(assets/ui/solo-menu/btn_gold_play.png) center / 100% 100% no-repeat !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), 0 0 22px rgba(245, 194, 72, 0.28) !important;
+  color: #261402 !important;
+  font-size: 1.24rem !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 0 rgba(255, 245, 200, 0.65);
+  transition: transform 0.1s ease, filter 0.12s ease !important;
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #btnPlaySolo svg {
+  width: 20px;
+  height: 20px;
+  fill: #261402;
+  filter: drop-shadow(0 1px 0 rgba(255, 245, 200, 0.55));
+}
+#viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #btnPlaySolo:active {
+  transform: translateY(3px) scale(0.99) !important;
+  filter: brightness(0.96) !important;
+}
+
+/* Compact phone / short viewport polish so nothing overflows */
+@media (max-width: 390px) {
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon {
+    min-height: 124px !important;
+    padding: 12px 13px !important;
+  }
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon .gb-info {
+    max-width: 60% !important;
+  }
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .mode-choice-card {
+    min-height: 110px !important;
+    padding: 10px 8px !important;
+  }
+  .mcc-icon-img { width: 48px !important; height: 48px !important; }
+  .mcc-art { width: 46px; height: 46px; }
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #btnPlaySolo {
+    min-height: 54px !important;
+    font-size: 1.15rem !important;
+  }
+}
+@media (max-height: 540px) {
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] .solo-military-header {
+    padding: 6px 14px 8px !important;
+  }
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #soloGameSummary.gb-neon {
+    min-height: 104px !important;
+  }
+  #viewHome[data-game="neon"] #tabPaneSolo[data-step="setup"] #btnPlaySolo {
+    min-height: 48px !important;
+    padding: 8px 16px 12px !important;
+  }
+}
+

@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'tahaddi-mufradat-v51';
+const CACHE_NAME = 'tahaddi-mufradat-v53';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -22,6 +22,11 @@ const STATIC_ASSETS = [
   '/img/menu-robot.webp', '/img/menu-room.webp', '/img/menu-door.webp',
   '/img/tank-blue.webp', '/img/tank-red.webp', '/img/tank-orange.webp', '/img/tank-green.webp', '/img/tank-purple.webp', '/img/tank-cyan.webp',
   '/img/map-random.webp', '/img/map-meadow.webp', '/img/map-desert.webp', '/img/map-city.webp', '/img/map-ice.webp', '/img/map-volcano.webp',
+  '/assets/ui/solo-menu/banner_tank_desert.jpg',
+  '/assets/ui/solo-menu/bg_camo_dark.jpg',
+  '/assets/ui/solo-menu/icon_free_battle_medal.png',
+  '/assets/ui/solo-menu/icon_capture_flag.png',
+  '/assets/ui/solo-menu/btn_gold_play.png',
   '/icons/icon-512.jpg',
   '/icons/home-bg.jpg',
   '/sfx/shot-pistol-1.mp3',
@@ -61,8 +66,8 @@ self.addEventListener('fetch', (event) => {
   // Never cache live API endpoints
   if (url.pathname.startsWith('/api/')) return;
 
-  // Network-first for HTML/JS/CSS so LAN updates take effect immediately, cache-first for fonts/icons/sfx
-  const isImmutable = url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/sfx/') || url.pathname.startsWith('/img/') || url.pathname.startsWith('/models/') || url.pathname.startsWith('/textures/');
+  // Network-first for HTML/JS/CSS so LAN updates take effect immediately, cache-first for fonts/icons/sfx/assets
+  const isImmutable = url.pathname.startsWith('/fonts/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/sfx/') || url.pathname.startsWith('/img/') || url.pathname.startsWith('/assets/') || url.pathname.startsWith('/models/') || url.pathname.startsWith('/textures/');
   if (isImmutable) {
     event.respondWith(
       caches.match(req).then((cached) => cached || fetch(req).then((res) => {
