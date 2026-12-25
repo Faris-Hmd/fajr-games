@@ -276,7 +276,7 @@
   }
 
   function getFfaSpawns(hx, hz) {
-    const sx = hx - 3.6, sz = hz - 3.6;
+    const sx = hx - 7.8, sz = hz - 7.8;
     return [
       { x: -sx, z:  sz },
       { x:  sx, z:  sz },
@@ -501,9 +501,30 @@
         }
         ctx.stroke();
       }
-      drawCurveRoads('#B27E48', 'rgba(130,86,44,0.38)', 84, false);
-      ctx.fillStyle = '#c89f62'; ctx.beginPath(); ctx.arc(512, 512, 92, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#9c7848'; ctx.lineWidth = 10; ctx.stroke();
+      drawCurveRoads('#B27E48', 'rgba(130,86,44,0.38)', 86, false);
+      // Dual parallel carved tank-track ruts along the main curved roads
+      ctx.save();
+      ctx.strokeStyle = 'rgba(116, 74, 34, 0.42)';
+      ctx.lineWidth = 5;
+      ctx.setLineDash([7, 9]);
+      [-18, 18].forEach(off => {
+        ctx.beginPath(); ctx.arc(512, 512, 165 + off, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 512 + off); ctx.bezierCurveTo(220, 440 + off, 320, 512 + off, 347, 512 + off); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(677, 512 + off); ctx.bezierCurveTo(704, 512 + off, 804, 584 + off, 1024, 512 + off); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(512 + off, 0); ctx.bezierCurveTo(448 + off, 190, 512 + off, 290, 512 + off, 347); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(512 + off, 677); ctx.bezierCurveTo(512 + off, 734, 576 + off, 834, 512 + off, 1024); ctx.stroke();
+      });
+      ctx.restore();
+      // Subtle scattered desert pebbles & dry brush specks
+      for (let i = 0; i < 160; i++) {
+        const px = (i * 173.9 + 51) % S;
+        const py = (i * 293.3 + 27) % S;
+        const pr = 1.8 + (i % 4) * 1.1;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(98, 70, 38, 0.34)' : i % 3 === 1 ? 'rgba(136, 104, 62, 0.28)' : 'rgba(116, 118, 66, 0.24)';
+        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#c49658'; ctx.beginPath(); ctx.arc(512, 512, 92, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#926d3d'; ctx.lineWidth = 12; ctx.stroke();
     } else if (arenaIdx === 2) {
       // CITY — warm tiled sidewalk plazas + slate asphalt roads + crosswalks
       ctx.fillStyle = '#d3cbb9'; ctx.fillRect(0, 0, S, S);
@@ -1065,10 +1086,10 @@
       this.container.appendChild(this.renderer.domElement);
 
       // Warm Golden Hemisphere + Angled Directional Sun (2048x2048 long crisp shadows)
-      this.hemiLight = new THREE.HemisphereLight(0xFFE6B5, 0x7A4F2B, 0.38);
+      this.hemiLight = new THREE.HemisphereLight(0xFFE2A8, 0x724824, 0.34);
       this.scene.add(this.hemiLight);
 
-      this.sunLight = new THREE.DirectionalLight(0xFFD28E, 1.8);
+      this.sunLight = new THREE.DirectionalLight(0xFFD08A, 1.88);
       this.sunLight.position.set(34, 28, 22);
       this.sunLight.castShadow = true;
       this.sunLight.shadow.mapSize.width = 2048;
@@ -1099,14 +1120,14 @@
       const fwdX = Math.sin(me.hullRot);
       const fwdZ = Math.cos(me.hullRot);
       const targetPos = new THREE.Vector3(
-        me.x - fwdX * 9.5,
-        4.8,
-        me.z - fwdZ * 9.5
+        me.x - fwdX * 8.4,
+        4.1,
+        me.z - fwdZ * 8.4
       );
       const lookTarget = new THREE.Vector3(
-        me.x + fwdX * 8.0,
-        1.4,
-        me.z + fwdZ * 8.0
+        me.x + fwdX * 8.5,
+        1.25,
+        me.z + fwdZ * 8.5
       );
 
       // Raycast from tank to desired camera so walls never block line of sight
@@ -1391,10 +1412,18 @@
         });
         // Corner crates/barrels tucked strictly along outer edges (zero collider interference!)
         const props = [
-          [-this.halfX + 2.2, -this.halfZ + 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [ this.halfX - 2.2, -this.halfZ + 2.2, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [-this.halfX + 2.2,  this.halfZ - 2.2, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [ this.halfX - 2.2,  this.halfZ - 2.2, '/models/obstacles/hd_wooden_crate_stack.glb']
+          [-this.halfX + 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [ this.halfX - 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_barrel_drum_pair.glb'],
+          [-this.halfX + 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_barrel_drum_pair.glb'],
+          [ this.halfX - 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [-this.halfX + 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb'],
+          [ this.halfX - 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb'],
+          [ 0.0, -this.halfZ + 2.1, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [ 0.0,  this.halfZ - 2.1, '/models/obstacles/hd_barrel_drum_pair.glb'],
+          [-14.0, -this.halfZ + 2.2, '/models/obstacles/rock_boulder.glb'],
+          [ 14.0, -this.halfZ + 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [-14.0,  this.halfZ - 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [ 14.0,  this.halfZ - 2.2, '/models/obstacles/rock_boulder.glb']
         ];
         props.forEach(([px, pz, url], i) => {
           loadGlbCached(url).then((tpl) => {
