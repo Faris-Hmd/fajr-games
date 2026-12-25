@@ -1,0 +1,27 @@
+{
+  "name": "فجر للألعاب — منصة الألعاب الجماعية",
+  "short_name": "فجر للألعاب",
+  "description": "منصة ألعاب عربية جماعية عبر الشبكة المحلية LAN وضد البوتات — المفردات، 4 فواكه، الكوتشينة، ودبابات 3D",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0a201d",
+  "theme_color": "#0d2b26",
+  "icons": [
+    {
+      "src": "/icons/icon-512.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

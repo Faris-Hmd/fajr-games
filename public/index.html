@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>فجر للألعاب</title>
+  <meta name="description" content="فجر للألعاب — منصة ألعاب عربية جماعية عبر الشبكة المحلية LAN وضد البوتات.">
+  <meta name="theme-color" content="#071B18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="فجر للألعاب">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icons/icon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-512.jpg">
+  <link rel="stylesheet" href="/fonts/cairo.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="table-felt-bg" aria-hidden="true"></div>
+
+  <!-- WEB SPLASH SCREEN (Auto-skipped when Android Native Splash runs via ?native=1) -->
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-bg"></div>
+    <div class="splash-content">
+      <div class="splash-emblem">
+        <div class="splash-tile">ف</div>
+        <span class="splash-star">★</span>
+      </div>
+      <h1 class="splash-title">فجر للألعاب</h1>
+      <div class="splash-loader"><span class="splash-loader-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- FRAMED FULL-SCREEN APP STAGE (Zero Topbar • Zero Bottom Bar • Zero Scroll) -->
+  <main class="app-stage">
+    <div class="game-frame" id="gameFrame">
+
+      <!-- ================================================================
+           VIEW 1: HOME (Ornate Emerald-Gold Platform Hub + Sub-Screens)
+           ================================================================ -->
+      <section class="view view-home" id="viewHome" data-game="words">
+        <div class="home-bg-layer" aria-hidden="true"></div>
+        <div class="bg-floating-tiles" id="bgFloatingDecor" aria-hidden="true">
+          <span class="ftile f1">س</span>
+          <span class="ftile f2">م</span>
+          <span class="ftile f3">★</span>
+          <span class="ftile f4">ق</span>
+          <span class="ftile f5">ن</span>
+          <span class="ftile f6">ع</span>
+        </div>
+
+        <!-- PANE 1: PLATFORM MAIN MENU (Clean & Spacious — Game Choice Inside Solo / Room) -->
+        <div class="home-tab-pane active" id="tabPaneMenu" data-tab="menu">
+          <!-- Ornate Platform Crest & 3D Glossy Tile Shelf -->
+          <div class="home-crest">
+            <div class="crest-title-row">
+              <span class="crest-wing crest-wing-r" aria-hidden="true">
+                <svg viewBox="0 0 36 24" width="30" height="20" fill="none"><path d="M34 6C24 4 14 7 4 12c9-1 18 0 26 2M32 13c-8 0-16 2-24 6 8-1 15-1 22 0" stroke="url(#wingGoldR)" stroke-width="2.6" stroke-linecap="round"/><defs><linearGradient id="wingGoldR" x1="4" y1="6" x2="34" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeaa0"/><stop offset="1" stop-color="#d49322"/></linearGradient></defs></svg>
+              </span>
+              <div class="crest-brand-stack">
+                <h1 class="crest-main-title" id="homePlatformTitle" data-i18n="heroTitle">فجر للألعاب</h1>
+              </div>
+              <span class="crest-wing crest-wing-l" aria-hidden="true">
+                <svg viewBox="0 0 36 24" width="30" height="20" fill="none"><path d="M2 6C12 4 22 7 32 12c-9-1-18 0-26 2M4 13c8 0 16 2 24 6-8-1-15-1-22 0" stroke="url(#wingGoldL)" stroke-width="2.6" stroke-linecap="round"/><defs><linearGradient id="wingGoldL" x1="32" y1="6" x2="2" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#ffeaa0"/><stop offset="1" stop-color="#d49322"/></linearGradient></defs></svg>
+              </span>
+            </div>
+
+            <div class="hero-shelf-wrap hero-logo-art" aria-hidden="true">
+              <img src="img/logo-fajr.webp" alt="" draggable="false" decoding="async" class="fajr-logo-img">
+            </div>
+          </div>
+
+          <!-- Upgraded Player Profile Capsule (Crown Avatar + Name + Level/XP + Trophy) -->
+          <button type="button" class="profile-pill" id="btnOpenNameEdit">
+            <div class="profile-avatar-wrap">
+              <span class="profile-crown" aria-hidden="true">
+                <svg viewBox="0 0 24 18" width="18" height="14" fill="none"><path d="M2 15L4 5l5 4 3-7 3 7 5-4 2 10H2z" fill="url(#crownGrad)" stroke="#7c4b06" stroke-width="1.2" stroke-linejoin="round"/><defs><linearGradient id="crownGrad" x1="12" y1="2" x2="12" y2="15" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4b8"/><stop offset="1" stop-color="#e39d1c"/></linearGradient></defs></svg>
+              </span>
+              <span class="profile-avatar has-img" id="profileAvatar"><img src="img/avatar-faris.webp" alt="فارس" draggable="false" decoding="async"></span>
+            </div>
+
+            <div class="profile-meta-col">
+              <div class="profile-name-row">
+                <strong class="profile-name" id="profileNameDisplay">اكتب اسمك</strong>
+                <span class="profile-edit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                </span>
+              </div>
+              <div class="profile-xp-row">
+                <span class="profile-lvl-text" id="profileLevelText">المستوى 1</span>
+                <span class="profile-xp-track">
+                  <span class="profile-xp-fill" id="profileXpFill" style="width:24%"></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="profile-trophy-badge" title="الانتصارات">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ffe591" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span id="profileWinsCount">0</span>
+            </div>
+          </button>
+
+          <!-- Primary Hero CTA + Two Side-by-Side LAN Cards -->
+          <div class="main-menu-stack" role="menu">
+            <!-- HERO GOLD CARD: Solo vs Bots -->
+            <button type="button" class="hero-solo-card" id="menuBtnSolo">
+              <div class="hero-solo-copy">
+                <span class="hero-solo-title" data-i18n="menuSoloTitle">اللعب الفردي</span>
+                <span class="hero-solo-sub" id="heroSoloSubtitle">اختر لعبتك وتحدّ البوتات</span>
+                <span class="hero-solo-cta">
+                  <span data-i18n="playNowCta">العب الآن</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="16 5 6 12 16 19 16 5"/></svg>
+                </span>
+              </div>
+              <div class="hero-bot-art" aria-hidden="true">
+                <img src="img/menu-robot.webp" alt="" draggable="false" decoding="async">
+              </div>
+            </button>
+
+            <!-- SIDE-BY-SIDE LAN ACTION CARDS (Coral Create + Emerald Join) -->
+            <div class="home-lan-row">
+              <button type="button" class="lan-tile-card lan-card-create" id="menuBtnCreate">
+                <div class="lan-tile-art" aria-hidden="true">
+                  <img src="img/menu-room.webp" alt="" draggable="false" decoding="async">
+                </div>
+                <span class="lan-tile-title" data-i18n="menuCreateTitle">إنشاء غرفة</span>
+                <span class="lan-tile-sub" data-i18n="menuCreateSub">العب مع الأصدقاء</span>
+              </button>
+
+              <button type="button" class="lan-tile-card lan-card-join" id="menuBtnJoin">
+                <span class="menu-card-count lan-rooms-pill" id="menuRoomsBadge" hidden>0</span>
+                <div class="lan-tile-art" aria-hidden="true">
+                  <img src="img/menu-door.webp" alt="" draggable="false" decoding="async">
+                </div>
+                <span class="lan-tile-title" data-i18n="menuJoinTitle">الانضمام لغرفة</span>
+                <span class="lan-tile-sub" data-i18n="menuJoinSub">ادخل برمز الغرفة</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Compact Bottom Utility Bar (Settings Pill + Quick Sound & Vibration) -->
+          <div class="home-utility-bar">
+            <button type="button" class="util-settings-pill" id="menuBtnSettings">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span data-i18n="menuSettingsTitle">الإعدادات</span>
+            </button>
+
+            <div class="util-quick-toggles">
+              <button type="button" class="util-icon-btn" id="btnQuickSound" aria-label="الصوت" title="الصوت">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+              <span class="util-divider" aria-hidden="true"></span>
+              <button type="button" class="util-icon-btn" id="btnQuickHaptics" aria-label="الاهتزاز" title="الاهتزاز">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8"/><path d="M21 8v8"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 2: SOLO VS BOTS SETUP (Pick Game First, Then Options + Sticky CTA) -->
+        <div class="home-tab-pane" id="tabPaneSolo" data-tab="solo">
+          <div class="subpane-header subpane-header-centered">
+            <button type="button" class="back-chip" id="soloBackBtn" aria-label="رجوع">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span data-i18n="backBtn">رجوع</span>
+            </button>
+            <div class="subpane-title-group">
+              <h2 data-i18n="menuSoloTitle">اللعب الفردي</h2>
+              <span class="subpane-game-sub" id="soloSelectedGameSub">اختر لعبتك</span>
+            </div>
+            <span class="subpane-header-spacer" aria-hidden="true"></span>
+          </div>
+
+          <div class="solo-scroll-body">
+            <div class="frame-card solo-card">
+              <!-- Unified 4-Game Selector Inside Solo Mode -->
+              <div class="solo-pick-block"><div class="gb-list" id="gamePickerStrip" role="listbox" aria-label="اختر اللعبة"></div></div>
+              <div class="game-summary solo-setup-only" id="soloGameSummary"></div>
+              <!-- Equal-Height Mode Cards for Tanks 3D -->
+              <div class="option-block" id="soloNeonModeBlock" hidden>
+                <span class="option-label">وضع اللعب</span>
+                <div class="mode-cards-grid" id="soloNeonModeGroup" role="group">
+                  <button type="button" class="seg-btn mode-choice-card active" data-nmode="ffa">
+                    <span class="mcc-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                    </span>
+                    <strong class="mcc-title">معركة حرة</strong>
+                    <span class="mcc-desc">دمّر أكبر عدد من الدبابات</span>
+                  </button>
+                  <button type="button" class="seg-btn mode-choice-card" data-nmode="ctf">
+                    <span class="mcc-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v18"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></svg>
+                    </span>
+                    <strong class="mcc-title">الاستيلاء على العلم</strong>
+                    <span class="mcc-desc">اجلب علم الخصم 3 مرات</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Balanced 4-Column Single Row Player Count (Zero Orphan 8!) -->
+              <div class="option-block" id="soloNeonSizeBlock" hidden>
+                <span class="option-label">عدد اللاعبين</span>
+                <div class="seg-group seg-cols-4" id="soloNeonSizeGroup" role="group">
+                  <button type="button" class="seg-btn" data-nbots="1">2</button>
+                  <button type="button" class="seg-btn active" data-nbots="3">4</button>
+                  <button type="button" class="seg-btn" data-nbots="5">6</button>
+                  <button type="button" class="seg-btn" data-nbots="7">8</button>
+                </div>
+              </div>
+
+              <div class="option-block" id="soloBotCountBlock">
+                <span class="option-label" data-i18n="optBotsLabel">عدد البوتات</span>
+                <div class="seg-group bot-card-group" id="soloBotCountGroup" role="group">
+                  <button type="button" class="seg-btn bot-choice-card active" data-bots="1">
+                    <span class="bot-icons-row"><img src="img/bot-gold-emerald.webp" alt="" draggable="false"></span>
+                    <strong data-i18n="bots1">1 بوت</strong>
+                  </button>
+                  <button type="button" class="seg-btn bot-choice-card" data-bots="2">
+                    <span class="bot-icons-row"><img src="img/bot-gold-emerald.webp" alt="" draggable="false"><img src="img/bot-gold-emerald.webp" alt="" draggable="false"></span>
+                    <strong data-i18n="bots2">بوتان</strong>
+                  </button>
+                  <button type="button" class="seg-btn bot-choice-card" data-bots="3">
+                    <span class="bot-icons-row"><img src="img/bot-gold-emerald.webp" alt="" draggable="false"><img src="img/bot-gold-emerald.webp" alt="" draggable="false"><img src="img/bot-gold-emerald.webp" alt="" draggable="false"></span>
+                    <strong data-i18n="bots3">3 بوتات</strong>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Color-Coded Difficulty Chips with Stars -->
+              <div class="option-block">
+                <span class="option-label" data-i18n="optDiffLabel">مستوى الذكاء</span>
+                <div class="seg-group diff-seg-group" id="soloDifficultyGroup" role="group">
+                  <button type="button" class="seg-btn diff-btn diff-easy" data-diff="easy">
+                    <span class="diff-stars-imgs" aria-hidden="true"><img src="img/star-easy-green.webp" alt="" draggable="false"></span>
+                    <strong data-i18n="diffEasy">سهل</strong>
+                    <span class="diff-mult">×1</span>
+                  </button>
+                  <button type="button" class="seg-btn diff-btn diff-normal active" data-diff="normal">
+                    <span class="diff-stars-imgs" aria-hidden="true"><img src="img/star-medium-gold.webp" alt="" draggable="false"><img src="img/star-medium-gold.webp" alt="" draggable="false"></span>
+                    <strong data-i18n="diffNormal">محنّك</strong>
+                    <span class="diff-mult">×1.5</span>
+                  </button>
+                  <button type="button" class="seg-btn diff-btn diff-pro" data-diff="pro">
+                    <span class="diff-stars-imgs" aria-hidden="true"><img src="img/star-legend-purple.webp" alt="" draggable="false"><img src="img/star-legend-purple.webp" alt="" draggable="false"><img src="img/star-legend-purple.webp" alt="" draggable="false"></span>
+                    <strong data-i18n="diffPro">أسطوري</strong>
+                    <span class="diff-mult">×2.5</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tank Color Preview Garage (Shown in Tanks 3D Mode) -->
+              <div class="option-block" id="soloTankPreviewBlock" hidden>
+                <span class="option-label">معاينة الدبابة واللون</span>
+                <div class="tank-garage-card">
+                  <div class="tank-preview-stage" id="soloTankPreviewSvg" aria-hidden="true">
+                    <img id="tankPreviewImg" src="img/tank-blue.webp" decoding="async" alt="" draggable="false">
+                  </div>
+                  <div class="tank-color-swatches" id="soloTankColorGroup" role="group" aria-label="اختر لون الدبابة">
+                    <button type="button" class="tank-swatch active" data-tcolor="0" style="--sw:#3b82f6" title="أزرق"></button>
+                    <button type="button" class="tank-swatch" data-tcolor="1" style="--sw:#ef4444" title="أحمر"></button>
+                    <button type="button" class="tank-swatch" data-tcolor="2" style="--sw:#f59e0b" title="ذهبي"></button>
+                    <button type="button" class="tank-swatch" data-tcolor="3" style="--sw:#22c55e" title="أخضر"></button>
+                    <button type="button" class="tank-swatch" data-tcolor="4" style="--sw:#a855f7" title="بنفسجي"></button>
+                    <button type="button" class="tank-swatch" data-tcolor="5" style="--sw:#06b6d4" title="سماوي"></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Arena Map Cards with Visual Thumbnails & Upcoming Teaser -->
+              <div class="option-block" id="soloNeonArenaBlock" hidden>
+                <span class="option-label">ساحة المعركة</span>
+                <div class="arena-cards-grid" id="soloNeonArenaGroup" role="group">
+                  <button type="button" class="seg-btn arena-thumb-card active" data-narena="random">
+                    <span class="atc-thumb atc-random" aria-hidden="true">?</span>
+                    <span class="atc-name">عشوائي</span>
+                  </button>
+                  <button type="button" class="seg-btn arena-thumb-card" data-narena="0">
+                    <span class="atc-thumb atc-meadow" aria-hidden="true"></span>
+                    <span class="atc-name">المرج</span>
+                  </button>
+                  <button type="button" class="seg-btn arena-thumb-card" data-narena="1">
+                    <span class="atc-thumb atc-desert" aria-hidden="true"></span>
+                    <span class="atc-name">الصحراء</span>
+                  </button>
+                  <button type="button" class="seg-btn arena-thumb-card" data-narena="2">
+                    <span class="atc-thumb atc-city" aria-hidden="true"></span>
+                    <span class="atc-name">المدينة</span>
+                  </button>
+                  <button type="button" class="seg-btn arena-thumb-card" data-narena="3">
+                    <span class="atc-thumb atc-ice" aria-hidden="true"></span>
+                    <span class="atc-name">الجليد</span>
+                  </button>
+                  <button type="button" class="seg-btn arena-thumb-card" data-narena="4">
+                    <span class="atc-thumb atc-volcano" aria-hidden="true"></span>
+                    <span class="atc-name">البركان</span>
+                  </button>
+                </div>
+              </div>
+              <div class="solo-reward-banner" id="soloRewardPreview">
+                <img src="img/reward-tiles-coins.webp" alt="" class="srb-art" draggable="false">
+                <div class="srb-meta">
+                  <span class="srb-label">مكافأة الفوز المتوقعة</span>
+                  <div class="srb-val">
+                    <img src="img/icon-coin-gold.webp" alt="" class="srb-coin" draggable="false">
+                    <strong>+150</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Bottom CTA in Thumb Reach (RTL-oriented Play Icon) -->
+          <div class="solo-sticky-footer">
+            <button type="button" class="btn btn-gold btn-full btn-solo-launch" id="btnPlaySolo">
+              <span data-i18n="playSoloBtn">ابدأ اللعب</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><polygon points="17 4 5 12 17 20 17 4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANE 3: JOIN LAN ROOM -->
+        <div class="home-tab-pane" id="tabPaneJoin" data-tab="join">
+          <div class="subpane-header subpane-header-centered">
+            <button type="button" class="back-chip" data-back-menu aria-label="رجوع">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span data-i18n="backBtn">رجوع</span>
+            </button>
+            <div class="subpane-title-group">
+              <h2 data-i18n="menuJoinTitle">الانضمام لغرفة</h2>
+            </div>
+            <span class="subpane-header-spacer" aria-hidden="true"></span>
+          </div>
+
+          <div class="frame-card lan-card">
+            <div class="lan-rooms-section">
+              <div class="section-mini-head">
+                <span data-i18n="openLanRooms">الغرف القريبة</span>
+                <button type="button" class="mini-icon-btn" id="btnRefreshRooms">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                  <span data-i18n="refreshBtn">تحديث</span>
+                </button>
+              </div>
+              <div class="rooms-list" id="openRoomsList">
+                <div class="empty-rooms" data-i18n="noRoomsYet">لا توجد غرف قريبة حالياً</div>
+              </div>
+            </div>
+
+            <div class="manual-join-box">
+              <div class="section-mini-head">
+                <span data-i18n="manualJoinLabel">انضمام عبر الرمز</span>
+                <button type="button" class="mini-icon-btn" id="btnUseHotspotIp" hidden>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  <span id="hotspotBtnLabel">فحص المضيف</span>
+                </button>
+              </div>
+
+              <div class="host-ip-row">
+                <input
+                  id="inputHostIp"
+                  type="text"
+                  inputmode="url"
+                  placeholder="IP المضيف (اختياري)"
+                  data-i18n-placeholder="hostIpPlaceholder"
+                  dir="ltr"
+                >
+                <button type="button" class="btn btn-ghost btn-sm" id="btnScanHost" aria-label="بحث">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </button>
+              </div>
+
+              <div class="join-code-row">
+                <input
+                  id="inputRoomCode"
+                  type="text"
+                  maxlength="6"
+                  placeholder="رمز الغرفة"
+                  data-i18n-placeholder="roomCodePlaceholder"
+                  dir="auto"
+                >
+                <button type="button" class="btn btn-gold" id="btnJoinCode" data-i18n="joinBtn">
+                  انضمام
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANE 4: REFINED SETTINGS SCREEN -->
+        <div class="home-tab-pane" id="tabPaneSettings" data-tab="settings">
+          <div class="subpane-header subpane-header-centered">
+            <button type="button" class="back-chip" data-back-menu aria-label="رجوع">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              <span data-i18n="backBtn">رجوع</span>
+            </button>
+            <div class="subpane-title-group">
+              <h2 data-i18n="menuSettingsTitle">الإعدادات</h2>
+            </div>
+            <span class="subpane-header-spacer" aria-hidden="true"></span>
+          </div>
+
+          <div class="settings-sections">
+            <!-- Player Name Group -->
+            <div class="settings-group">
+              <div class="settings-group-title" data-i18n="yourName">اسم اللاعب</div>
+              <div class="settings-name-row">
+                <span class="settings-avatar" id="settingsAvatar">؟</span>
+                <input
+                  id="inputPlayerName"
+                  type="text"
+                  maxlength="18"
+                  autocomplete="nickname"
+                  placeholder="اكتب اسمك هنا..."
+                  data-i18n-placeholder="namePlaceholder"
+                >
+              </div>
+            </div>
+
+            <!-- Preferences Group (Native Toggle Switches & Language Pills) -->
+            <div class="settings-group">
+              <div class="settings-group-title" data-i18n="prefsTitle">التفضيلات</div>
+
+              <div class="setting-switch-row" id="rowSoundToggle">
+                <div class="setting-row-lead">
+                  <span class="setting-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </span>
+                  <span data-i18n="soundSetting">المؤثرات الصوتية</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleSound" checked>
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="setting-switch-row">
+                <div class="setting-row-lead">
+                  <span class="setting-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M3 8v8"/><path d="M21 8v8"/></svg>
+                  </span>
+                  <span data-i18n="hapticsSetting">الاهتزاز</span>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="toggleHaptics" checked>
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+
+              <div class="setting-switch-row">
+                <div class="setting-row-lead">
+                  <span class="setting-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  </span>
+                  <span data-i18n="langSetting">اللغة</span>
+                </div>
+                <div class="lang-pills" role="group">
+                  <button type="button" class="lang-pill active" id="btnLangAr" data-lang="ar">العربية</button>
+                  <button type="button" class="lang-pill" id="btnLangEn" data-lang="en">EN</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Network & Rules Group -->
+            <div class="settings-group">
+              <div class="setting-switch-row">
+                <div class="setting-row-lead">
+                  <span class="setting-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                  </span>
+                  <code class="lan-ip-code" id="lanIpDisplay" dir="ltr">---</code>
+                </div>
+                <button type="button" class="icon-chip-btn" id="btnCopyMyIp" title="نسخ">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+              </div>
+
+              <button type="button" class="setting-action-row" id="btnSettingsRules">
+                <div class="setting-row-lead">
+                  <span class="setting-row-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                  </span>
+                  <span data-i18n="rulesHeading">قوانين اللعبة</span>
+                </div>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: LOBBY / WAITING ROOM (No Navbar — Clean Inline Header)
+           ================================================================ -->
+      <section class="view view-lobby" id="viewLobby" hidden>
+        <div class="inroom-header">
+          <button type="button" class="back-chip danger-chip" id="btnLobbyLeave">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span data-i18n="leaveBtn">خروج</span>
+          </button>
+
+          <div class="lobby-mobile-tabs" id="lobbyMobileTabs">
+            <button type="button" class="lobby-tab-btn active" data-ltab="table" data-i18n="lobbyTabTable">الطاولة</button>
+            <button type="button" class="lobby-tab-btn" data-ltab="settings" data-i18n="lobbyTabSettings">الإعدادات</button>
+          </div>
+        </div>
+
+        <div class="lobby-grid">
+          <!-- Tab A: Players + QR + Start -->
+          <div class="lobby-pane active" id="lobbyPaneTable">
+            <div class="lobby-code-qr-card">
+              <div class="qr-frame-sm" id="lobbyQrBox" aria-label="QR Code"></div>
+              <div class="lobby-code-meta">
+                <div class="room-code-inline">
+                  <span class="label" data-i18n="roomCodeLabel">رمز الغرفة</span>
+                  <strong id="lobbyRoomCode">----</strong>
+                </div>
+                <div class="copy-url-box">
+                  <code id="lobbyShareUrl" dir="ltr">http://...</code>
+                  <button type="button" class="icon-chip-btn" id="btnCopyLanUrl" title="نسخ">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lobby-seats-box">
+              <!-- Quick 4-Game Switcher inside Room Lobby -->
+              <div class="gb-list" id="lobbyGameSeg" role="listbox" aria-label="اختر اللعبة"></div>
+              <div class="game-summary" id="lobbyGameSummary"></div>
+
+              <div class="lobby-neon-bar" id="lobbyNeonQuickBar" hidden>
+                <div class="seg-group seg-cols-2 seg-compact" id="lobbyNeonModeSeg" role="group">
+                  <button type="button" class="seg-btn active" data-lnmode="ffa">معركة حرة</button>
+                  <button type="button" class="seg-btn" data-lnmode="ctf">الاستيلاء على العلم</button>
+                </div>
+                <div class="seg-group seg-cols-3 seg-compact" id="lobbyNeonArenaSeg" role="group">
+                  <button type="button" class="seg-btn active" data-lnarena="random">عشوائي</button>
+                  <button type="button" class="seg-btn" data-lnarena="0">المرج</button>
+                  <button type="button" class="seg-btn" data-lnarena="1">الصحراء</button>
+                  <button type="button" class="seg-btn" data-lnarena="2">المدينة</button>
+                  <button type="button" class="seg-btn" data-lnarena="3">الجليد</button>
+                  <button type="button" class="seg-btn" data-lnarena="4">البركان</button>
+                </div>
+                <div class="seg-group seg-compact" id="lobbyNeonDiffSeg" role="group">
+                  <button type="button" class="seg-btn diff-easy" data-lndiff="easy">★ سهل</button>
+                  <button type="button" class="seg-btn diff-normal active" data-lndiff="normal">★★ متوسط</button>
+                  <button type="button" class="seg-btn diff-pro" data-lndiff="pro">★★★ صعب</button>
+                </div>
+              </div>
+
+              <div class="section-mini-head">
+                <span data-i18n="lobbyTitle">اللاعبون</span>
+                <span class="seat-counter" id="lobbyCountPill">1/6</span>
+              </div>
+              <div class="seats-list" id="lobbyPlayersList"></div>
+            </div>
+
+            <div class="lobby-bottom-bar">
+              <div class="lobby-host-controls" id="lobbyHostControls">
+                <button type="button" class="btn btn-secondary" id="btnAddBot">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  <span data-i18n="addBotBtn">بوت</span>
+                </button>
+                <button type="button" class="btn btn-gold btn-grow" id="btnStartRound">
+                  <span data-i18n="startGameBtn">ابدأ الجولة</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><polygon points="17 4 5 12 17 20 17 4"/></svg>
+                </button>
+              </div>
+              <div class="waiting-host-note" id="waitingHostNote" hidden data-i18n="waitingHost">
+                بانتظار المضيف...
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab B: Clean Round Settings -->
+          <div class="lobby-pane" id="lobbyPaneSettings">
+            <div class="frame-card settings-card">
+              <h3 data-i18n="rulesSettingsTitle">إعدادات الجولة</h3>
+              <div class="settings-grid" id="settingsControls">
+                <label class="setting-item">
+                  <span>اللعبة</span>
+                  <select id="setGameType">
+                    <option value="words" selected>تحدي المفردات</option>
+                    <option value="fruits">4 فواكه</option>
+                    <option value="cards">كوتشينة المطابقة</option>
+                    <option value="neon">معركة الدبابات 3D</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingNeonModeRow" hidden>
+                  <span>وضع الدبابات</span>
+                  <select id="setNeonMode">
+                    <option value="ffa" selected>معركة حرة (الكل ضد الكل)</option>
+                    <option value="ctf">الاستيلاء على العلم (فريقين)</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingNeonArenaRow" hidden>
+                  <span>الحلبة (الماب)</span>
+                  <select id="setNeonArena">
+                    <option value="random" selected>عشوائي (يتغيّر تلقائياً)</option>
+                    <option value="0">المرج (عشب وبركة ماء)</option>
+                    <option value="1">الصحراء (كثبان وحصون)</option>
+                    <option value="2">المدينة المهدمة</option>
+                    <option value="3">القلعة الجليدية</option>
+                    <option value="4">البركان</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingBotDifficultyRow" hidden>
+                  <span>صعوبة البوتات</span>
+                  <select id="setBotDifficulty">
+                    <option value="easy">سهل</option>
+                    <option value="normal" selected>متوسط</option>
+                    <option value="pro">صعب</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingCardsRow">
+                  <span data-i18n="settingCards">عدد الأوراق</span>
+                  <select id="setCardsPerPlayer">
+                    <option value="5">5 أوراق</option>
+                    <option value="7">7 أوراق</option>
+                    <option value="10" selected>10 أوراق</option>
+                    <option value="12">12 ورقة</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingTimerRow">
+                  <span data-i18n="settingTimer">مدة الدور</span>
+                  <select id="setTurnSeconds">
+                    <option value="10" selected>10 ثواني</option>
+                    <option value="15">15 ثانية</option>
+                    <option value="20">20 ثانية</option>
+                    <option value="30">30 ثانية</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingJokersRow">
+                  <span data-i18n="settingJokers">بطاقات جوكر ★</span>
+                  <select id="setJokerCount">
+                    <option value="4">4 جوكر</option>
+                    <option value="6" selected>6 جوكر</option>
+                    <option value="8">8 جوكر</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingValidationRow">
+                  <span data-i18n="settingValidation">التحقق من الكلمات</span>
+                  <select id="setValidationMode">
+                    <option value="classic" selected>مفتوح + محكمة المعنى</option>
+                    <option value="strict">تلقائي (إرجاع غير المقبول)</option>
+                  </select>
+                </label>
+
+                <label class="setting-item" id="settingSpecialRow" hidden>
+                  <span>الأوراق الخاصة (8/4/2)</span>
+                  <select id="setSpecialCards">
+                    <option value="true" selected>مفعّلة</option>
+                    <option value="false">كلاسيك بدون تأثيرات</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: ACTIVE GAME TABLE (Frameless • Auto-Pass • Active Timer!)
+           ================================================================ -->
+      <section class="view view-game" id="viewGame" hidden>
+        <!-- Compact Top Row: Leave Icon + Players Strip (with Active Player Timer!) -->
+        <div class="game-top-row">
+          <button type="button" class="game-exit-btn" id="btnGameLeave" title="إيقاف / خروج">
+            <svg class="icon-leave-game" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <svg class="icon-pause-game" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.4"/><rect x="14" y="4" width="4" height="16" rx="1.4"/></svg>
+          </button>
+          <div class="table-players-bar" id="tablePlayersBar"></div>
+        </div>
+
+        <!-- Compact Status + Reserve Row -->
+        <div class="game-meta-row">
+          <div class="meta-chip reserve-chip">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="16" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v14"/></svg>
+            <strong id="reserveCount">0</strong>
+          </div>
+          <div class="event-ticker" id="eventTicker" aria-live="polite"></div>
+          <button type="button" class="meta-icon-btn" id="btnGameRules" title="القوانين">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </button>
+        </div>
+
+        <!-- ARENA 1: WORDS (تحدي المفردات) -->
+        <div class="game-arena" id="wordsArena">
+          <!-- Recessed Tabletop Play Arena -->
+          <div class="table-center-stage">
+            <div class="center-play-core">
+              <!-- Active Player Turn Timer Banner (Fixed space — never shifts letters!) -->
+              <div class="turn-timer-pill is-hidden-turn" id="myTurnTimerPill">
+                <div class="turn-timer-head">
+                  <span class="turn-timer-label" data-i18n="yourTurnTimer">دورك</span>
+                  <span class="turn-timer-value" id="myTurnSeconds">10</span>
+                </div>
+                <div class="turn-timer-track">
+                  <div class="turn-timer-fill" id="myTurnProgressFill"></div>
+                </div>
+              </div>
+
+              <!-- Connected Word Ribbon & Preview -->
+              <div class="word-ribbon-wrap">
+                <div class="connected-word-ribbon" id="connectedWordRibbon">فجر</div>
+                <div class="word-preview-hint" id="wordPreviewHint" hidden></div>
+              </div>
+
+              <!-- 3 Physical Letter Slots (RTL) -->
+              <div class="center-slots" id="centerSlots" role="group" aria-label="خانات الكلمة الثلاثية">
+                <button type="button" class="word-slot" id="slot0" data-slot="0">
+                  <span class="slot-index">1</span>
+                  <span class="slot-letter" id="slotLetter0">ف</span>
+                </button>
+                <button type="button" class="word-slot" id="slot1" data-slot="1">
+                  <span class="slot-index">2</span>
+                  <span class="slot-letter" id="slotLetter1">ج</span>
+                </button>
+                <button type="button" class="word-slot" id="slot2" data-slot="2">
+                  <span class="slot-index">3</span>
+                  <span class="slot-letter" id="slotLetter2">ر</span>
+                </button>
+              </div>
+
+              <!-- Inline Action Row (Pass +1 when it's your turn, or Challenge if classic mode) -->
+              <div class="table-action-row" id="tableActionRow">
+                <button type="button" class="btn btn-ghost btn-xs" id="btnPassTurn" hidden>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                  <span data-i18n="passBtn">تجاوز +1</span>
+                </button>
+                <button type="button" class="btn btn-challenge btn-xs" id="btnChallenge" hidden>
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span id="challengeBtnText">اعتراض</span>
+                </button>
+              </div>
+
+              <!-- Compact Horizontal Word Chain Strip -->
+              <ol class="history-strip" id="wordHistoryList"></ol>
+            </div>
+          </div>
+
+          <!-- Fixed Bottom Hand Dock (2 Rows x 5 Single-Letter Cards) -->
+          <section class="hand-tray" id="handTray" aria-label="أوراقك">
+            <div class="hand-toolbar">
+              <strong id="handCountTitle">أوراقك (10)</strong>
+              <span class="hand-tip" id="handTip" data-i18n="handTip">اسحب الحرف أو اضغطه</span>
+            </div>
+            <div class="hand-cards" id="handCards"></div>
+          </section>
+        </div>
+
+        <!-- ARENA 2: FRUITS (4 فواكه) -->
+        <div class="game-arena fruits-arena" id="fruitsArena" hidden>
+          <div class="fruits-center">
+            <div class="turn-timer-pill is-hidden-turn" id="fruitsTurnTimerPill">
+              <div class="turn-timer-head">
+                <span class="turn-timer-label">دورك</span>
+                <span class="turn-timer-value" id="fruitsTurnSeconds">10</span>
+              </div>
+              <div class="turn-timer-track">
+                <div class="turn-timer-fill" id="fruitsTurnProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="fruits-progress-card">
+              <span class="fruits-goal-label">جمّع 4 بطاقات متشابهة</span>
+              <div class="fruits-match-badge" id="fruitsMatchBadge">
+                <span class="fmb-emoji" id="fruitsBestEmoji">🍉</span>
+                <strong id="fruitsBestCount">1 / 4</strong>
+              </div>
+              <div class="fruits-pass-meta" id="fruitsPassMeta" hidden></div>
+            </div>
+
+            <button type="button" class="fruits-claim-btn" id="btnFruitsClaim" disabled>
+              <span>تم! 4 متشابهة</span>
+            </button>
+          </div>
+
+          <section class="hand-tray fruits-hand-tray" aria-label="بطاقات الفواكه">
+            <div class="hand-toolbar">
+              <strong id="fruitsHandTitle">فواكهك (4)</strong>
+              <span class="hand-tip">اضغط بطاقة في دورك</span>
+            </div>
+            <div class="fruits-hand-grid" id="fruitsHandGrid"></div>
+          </section>
+        </div>
+
+        <!-- ARENA 3: MATCHING CARDS (كوتشينة المطابقة) -->
+        <div class="game-arena cards-arena" id="cardsArena" hidden>
+          <div class="cards-center cards-compass-stage">
+            <!-- Top seat (directly opposite you — teammate) -->
+            <div class="compass-slot compass-top" id="oppSlotTop"></div>
+
+            <!-- Middle row: Right seat • Dead-center Active Card • Left seat -->
+            <div class="compass-middle-row">
+              <div class="compass-slot compass-side" id="oppSlotRight"></div>
+
+              <div class="playing-card playing-card-lg" id="cardsTopCard">
+                <span class="pc-rank" id="topCardRank">7</span>
+                <span class="pc-suit" id="topCardSuit">♥</span>
+              </div>
+
+              <div class="compass-slot compass-side" id="oppSlotLeft"></div>
+            </div>
+
+            <!-- Bottom timer inside table right above action bar -->
+            <div class="turn-timer-pill is-hidden-turn" id="cardsTurnTimerPill">
+              <div class="turn-timer-head">
+                <span class="turn-timer-label">دورك</span>
+                <span class="turn-timer-value" id="cardsTurnSeconds">10</span>
+              </div>
+              <div class="turn-timer-track">
+                <div class="turn-timer-fill" id="cardsTurnProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directly above the hand tray: Compact Draw button (top-right) + Player Alert Notification -->
+          <div class="cards-hand-actionbar">
+            <button type="button" class="draw-deck-compact" id="btnCardsDraw">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="12" height="16" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v14"/><path d="M10 10v4M8 12h4"/></svg>
+              <strong id="cardsDrawLabel">اسحب</strong>
+              <span class="draw-deck-count" id="cardsReserveBadge">0</span>
+            </button>
+
+            <div class="cards-alert-pill" id="cardsAlertPill" hidden aria-live="polite"></div>
+          </div>
+
+          <section class="hand-tray cards-hand-tray" aria-label="أوراق الكوتشينة">
+            <div class="hand-toolbar">
+              <strong id="cardsHandTitle">أوراقك (7)</strong>
+              <span class="hand-tip" id="cardsHandTip">طابق الرسم أو الرقم</span>
+            </div>
+            <div class="cards-hand-scroll" id="cardsHandGrid"></div>
+          </section>
+        </div>
+
+        <!-- ARENA 4: MINI-TANKS 3D (معركة الدبابات 3D — Fullscreen Landscape WebGL) -->
+        <div class="game-arena neon-arena" id="neonArena" hidden>
+          <div class="neon-stage-wrap">
+            <div class="neon-canvas-mount" id="neonCanvasMount"></div>
+            <div class="neon-hud-layer" id="neonHudLayer"></div>
+
+            <!-- Ultra-Slim Top-Center Micro Bar: Timer + Compact Colored Kill Dots -->
+            <div class="tank-micro-bar">
+              <span class="tmb-timer" id="neonRoundBadge">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                <span id="neonTimerVal">05:00</span>
+              </span>
+              <span class="tmb-sep"></span>
+              <div class="tmb-scores" id="neonMiniScores"></div>
+            </div>
+
+            <!-- Slim Top-Left Active Weapon Pill -->
+            <div class="neon-weapon-pill" id="neonWeaponPill">
+              <span class="nwp-icon" id="neonWeaponIcon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+              </span>
+              <span class="nwp-name" id="neonWeaponName">مدفع خفيف</span>
+              <span class="nwp-ammo" id="neonWeaponAmmo">∞</span>
+            </div>
+
+            <!-- Semi-Transparent Tactical Minimap + Arena Name -->
+            <div class="neon-minimap-wrap" id="neonMinimapWrap" aria-hidden="true">
+              <canvas id="neonMinimapCanvas" width="104" height="104"></canvas>
+              <span class="neon-minimap-name" id="neonMinimapName">المرج</span>
+            </div>
+
+            <!-- Active Status Buffs Strip (shown only when active) -->
+            <div class="neon-buff-pills" id="neonBuffPills"></div>
+
+            <!-- Floating Pickup / Kill Notification Banner -->
+            <div class="neon-pickup-banner" id="neonPickupBanner" hidden></div>
+
+            <!-- Respawn Countdown Pill -->
+            <div class="neon-respawn-pill" id="neonRespawnPill" hidden>إعادة الإنزال خلال 2...</div>
+
+            <!-- Floating Left-Half Touch Joystick Zone (High-Contrast Dynamic Thumb Stick) -->
+            <div class="neon-joy-zone" id="neonJoyZone" aria-label="قيادة الدبابة">
+              <div class="neon-joystick-base" id="neonJoyBase">
+                <div class="neon-joystick-knob" id="neonJoyKnob"></div>
+              </div>
+            </div>
+
+            <!-- Tucked Bottom-Right Ergonomic Action Buttons (Drag-to-Aim Fire + Radial Cooldowns + Repair + Icy Freeze) -->
+            <div class="neon-action-cluster">
+              <button type="button" class="neon-act-btn btn-rocket" id="btnNeonRocket" aria-label="إطلاق النار (اسحب للتصويب)">
+                <span class="aim-drag-ring" id="fireAimRing" aria-hidden="true"></span>
+                <span class="btn-svg-wrap" id="btnNeonWeaponIcon">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+                </span>
+                <span class="btn-ammo-badge" id="btnNeonWeaponAmmo">∞</span>
+              </button>
+
+              <button type="button" class="neon-act-btn btn-dash" id="btnNeonDash" aria-label="تيربو اندفاع">
+                <svg class="cd-ring-svg" viewBox="0 0 44 44" aria-hidden="true"><circle class="cd-ring-bg" cx="22" cy="22" r="20"/><circle class="cd-ring-arc" id="cdArcDash" cx="22" cy="22" r="20"/></svg>
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </button>
+
+              <button type="button" class="neon-act-btn btn-freeze is-empty" id="btnNeonFreeze" aria-label="موجة تجميد">
+                <svg class="cd-ring-svg" viewBox="0 0 44 44" aria-hidden="true"><circle class="cd-ring-bg" cx="22" cy="22" r="20"/><circle class="cd-ring-arc" id="cdArcFreeze" cx="22" cy="22" r="20"/></svg>
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/><path d="M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5M4.5 9.5 7 12l-2.5 2.5M19.5 9.5 17 12l2.5 2.5"/></svg>
+                <span class="btn-ammo-badge btn-mine-badge btn-freeze-badge" id="btnNeonFreezeCount">0</span>
+                <span class="freeze-first-hint" id="freezeFirstHint">تجميد</span>
+              </button>
+
+              <button type="button" class="neon-act-btn btn-mine is-empty" id="btnNeonMine" aria-label="زرع لغم">
+                <svg class="cd-ring-svg" viewBox="0 0 44 44" aria-hidden="true"><circle class="cd-ring-bg" cx="22" cy="22" r="20"/><circle class="cd-ring-arc" id="cdArcMine" cx="22" cy="22" r="20"/></svg>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+                <span class="btn-ammo-badge btn-mine-badge" id="btnNeonMineCount">0</span>
+              </button>
+
+              <button type="button" class="neon-act-btn btn-repair is-empty" id="btnNeonRepair" aria-label="إصلاح ميداني">
+                <svg class="cd-ring-svg" viewBox="0 0 44 44" aria-hidden="true"><circle class="cd-ring-bg" cx="22" cy="22" r="20"/><circle class="cd-ring-arc" id="cdArcRepair" cx="22" cy="22" r="20"/></svg>
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/></svg>
+                <span class="btn-ammo-badge btn-mine-badge btn-repair-badge" id="btnNeonRepairCount">0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Overlay (3..2..1) -->
+        <div class="overlay-backdrop" id="countdownOverlay" hidden>
+          <div class="countdown-card">
+            <span class="countdown-label" data-i18n="getReady">استعدوا</span>
+            <div class="countdown-word" id="countdownWord">فجر</div>
+            <div class="countdown-num" id="countdownNum">3</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- MODAL: TANK BATTLE PAUSE / EXIT CONFIRMATION -->
+  <div class="modal-backdrop" id="neonPauseModal" hidden>
+    <div class="modal-sheet pause-sheet" role="dialog" aria-modal="true" aria-labelledby="neonPauseTitle">
+      <div class="modal-header">
+        <h3 id="neonPauseTitle">إيقاف مؤقت</h3>
+        <button type="button" class="close-x" id="btnPauseResumeX" aria-label="متابعة">×</button>
+      </div>
+      <div class="pause-actions-stack">
+        <button type="button" class="btn btn-gold btn-full" id="btnPauseResume">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="17 4 5 12 17 20 17 4"/></svg>
+          <span>متابعة المعركة</span>
+        </button>
+        <div class="pause-quick-row">
+          <button type="button" class="btn btn-ghost btn-grow" id="btnPauseSoundToggle">الصوت: مفعل</button>
+          <button type="button" class="btn btn-ghost btn-grow" id="btnPauseHapticsToggle">الاهتزاز: مفعل</button>
+        </div>
+        <button type="button" class="btn btn-reject btn-full" id="btnPauseConfirmLeave">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>الخروج من المعركة</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK PLAYER NAME EDITOR -->
+  <div class="modal-backdrop" id="nameModal" hidden>
+    <div class="modal-sheet name-sheet" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle">
+      <div class="modal-header">
+        <h3 id="nameModalTitle" data-i18n="nameModalTitle">اسم اللاعب</h3>
+        <button type="button" class="close-x" id="btnCloseNameModal" aria-label="إغلاق">×</button>
+      </div>
+      <div class="name-modal-form">
+        <input
+          id="inputModalName"
+          type="text"
+          maxlength="18"
+          autocomplete="nickname"
+          placeholder="اكتب اسمك هنا..."
+          data-i18n-placeholder="namePlaceholder"
+        >
+        <button type="button" class="btn btn-gold btn-full" id="btnSaveModalName" data-i18n="saveNameBtn">
+          حفظ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STAR JOKER LETTER PICKER -->
+  <div class="modal-backdrop" id="jokerModal" hidden>
+    <div class="modal-sheet joker-sheet" role="dialog" aria-modal="true" aria-labelledby="jokerModalTitle">
+      <div class="modal-header">
+        <h3 id="jokerModalTitle">★ اختر حرف الجوكر</h3>
+        <button type="button" class="close-x" id="btnCloseJoker" aria-label="إغلاق">×</button>
+      </div>
+      <p class="modal-sub" id="jokerPreviewSub"></p>
+      <div class="arabic-keyboard-grid" id="jokerLettersGrid"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: WILD 8 SUIT PICKER -->
+  <div class="modal-backdrop" id="suitPickerModal" hidden>
+    <div class="modal-sheet suit-sheet" role="dialog" aria-modal="true" aria-labelledby="suitPickerTitle">
+      <div class="modal-header">
+        <h3 id="suitPickerTitle">اختر نوع الورقة القادم (8 جوكر)</h3>
+        <button type="button" class="close-x" id="btnCloseSuitPicker" aria-label="إغلاق">×</button>
+      </div>
+      <div class="suit-picker-grid">
+        <button type="button" class="suit-pick-btn suit-red" data-suit="hearts">
+          <span class="spb-sym">♥</span>
+          <strong>قلب</strong>
+        </button>
+        <button type="button" class="suit-pick-btn suit-red" data-suit="diamonds">
+          <span class="spb-sym">♦</span>
+          <strong>ديناري</strong>
+        </button>
+        <button type="button" class="suit-pick-btn suit-dark" data-suit="spades">
+          <span class="spb-sym">♠</span>
+          <strong>بستوني</strong>
+        </button>
+        <button type="button" class="suit-pick-btn suit-dark" data-suit="clubs">
+          <span class="spb-sym">♣</span>
+          <strong>سباتي</strong>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MEANING CHALLENGE (محكمة المعنى — يظهر المعنى للمعترض فقط) -->
+  <div class="modal-backdrop" id="challengeModal" hidden>
+    <div class="modal-sheet challenge-sheet" role="dialog" aria-modal="true" aria-labelledby="challengeModalTitle">
+      <div class="challenge-pause-tag" id="chPauseTag">⏸ الوقت متوقف</div>
+      <h3 id="challengeModalTitle">تحدي معنى الكلمة</h3>
+      <div class="challenge-word-compare">
+        <span class="cmp-prev" id="chPrevWord">سفر</span>
+        <span class="cmp-arrow">←</span>
+        <span class="cmp-word" id="chTargetWord">شفر</span>
+      </div>
+      <p class="challenge-meta" id="chMetaText"></p>
+
+      <!-- Private Dictionary Meaning Card (SHOWN ONLY TO THE CHALLENGER!) -->
+      <div class="meaning-secret-box" id="chMeaningBox" hidden>
+        <span class="meaning-secret-label">📖 معنى الكلمة في القاموس (يظهر لك وحدك)</span>
+        <p class="meaning-secret-text" id="chMeaningText"></p>
+      </div>
+
+      <!-- Prompt shown to accused / spectators (no meaning leaked!) -->
+      <div class="dict-verdict unknown" id="chWaitHint" hidden></div>
+
+      <!-- Verdict Buttons for the Challenger -->
+      <div class="challenge-vote-actions" id="chVoteButtons" hidden>
+        <button type="button" class="btn btn-accept" id="btnVoteAccept">
+          <span id="lblJudgeCorrect">✓ أجاب صح</span>
+        </button>
+        <button type="button" class="btn btn-reject" id="btnVoteReject">
+          <span id="lblJudgeWrong">✗ لم يجب / خطأ</span>
+        </button>
+      </div>
+
+      <p class="challenge-penalty-note" id="chPenaltyNote" hidden>
+        خطأ الخصم = ورقة عقوبة + خسارة دوره · اعتراض خاطئ = ورقة عليك
+      </p>
+
+      <div class="challenge-voters-list" id="chVotersList" hidden></div>
+      <div class="challenge-timer-bar">
+        <span id="chCountdownText"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ROUND OVER / SCOREBOARD -->
+  <div class="modal-backdrop" id="roundOverModal" hidden>
+    <div class="modal-sheet scoreboard-sheet" role="dialog" aria-modal="true" aria-labelledby="roundOverTitle">
+      <div class="trophy-emblem" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#f5ce6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+      </div>
+      <h2 id="roundOverTitle">انتهت الجولة</h2>
+      <p class="winner-banner" id="roundWinnerBanner"></p>
+      <div class="loser-banter" id="roundLoserBanter"></div>
+
+      <div class="scoreboard-table-wrap">
+        <table class="scoreboard-table">
+          <thead>
+            <tr>
+              <th data-i18n="colPlayer">اللاعب</th>
+              <th data-i18n="colLeft">المتبقي</th>
+              <th data-i18n="colWins">فوز</th>
+              <th data-i18n="colTotal">المجموع</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboardBody"></tbody>
+        </table>
+      </div>
+
+      <div class="chain-recap">
+        <span class="chain-recap-label" id="chainRecapLabel">سلسلة الكلمات:</span>
+        <div class="chain-pills" id="chainRecapPills"></div>
+      </div>
+
+      <div class="scoreboard-actions" id="roundOverHostActions">
+        <button type="button" class="btn btn-primary" id="btnNextRound" data-i18n="nextRoundBtn">جولة جديدة</button>
+        <button type="button" class="btn btn-secondary" id="btnBackToLobby" data-i18n="backLobbyBtn">الغرفة</button>
+      </div>
+      <p class="waiting-host-note" id="roundOverWaitNote" hidden data-i18n="waitingHostNext">
+        بانتظار المضيف...
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL: RULES -->
+  <div class="modal-backdrop" id="rulesModal" hidden>
+    <div class="modal-sheet rules-sheet" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+      <div class="modal-header">
+        <h3 id="rulesModalTitle" data-i18n="rulesHeading">قوانين اللعبة</h3>
+        <button type="button" class="close-x" id="btnCloseRules" aria-label="إغلاق">×</button>
+      </div>
+      <ol class="rules-list" id="rulesList">
+        <li><strong>10 أوراق:</strong> كل ورقة تحمل حرفاً عربياً واحداً بالإضافة لجوكر النجمة <code>★</code>.</li>
+        <li><strong>بدّل حرفاً واحداً:</strong> اسحب الورقة إلى إحدى الخانات الثلاث لتكوين كلمة عربية فصحى جديدة غير مكررة.</li>
+        <li><strong>تحقق تلقائي فوري:</strong> إذا كانت الكلمة صحيحة ينتقل الدور تلقائياً، وإذا كانت غير مقبولة يعود الحرف تلقائياً إلى أوراقك.</li>
+        <li><strong>جوكر النجمة ★:</strong> يحل محل أي حرف عربي تختاره.</li>
+        <li><strong>الفوز:</strong> أول لاعب ينهي جميع أوراقه يفوز بالجولة.</li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- MODAL: HYPER JAM PERK DRAFTING -->
+  <div class="modal-backdrop" id="perkDraftModal" hidden>
+    <div class="modal-sheet perk-sheet" role="dialog" aria-modal="true">
+      <div class="perk-draft-badge">⚡ اختيار المهارة</div>
+      <h3 id="perkDraftTitle">اختر قدرة للجولة القادمة!</h3>
+      <p class="modal-sub" id="perkDraftSub"></p>
+      <div class="perk-draft-grid" id="perkDraftGrid"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-stack" id="toastStack" aria-live="assertive"></div>
+
+  <script src="/vendor/three.min.js"></script>
+  <script src="/vendor/GLTFLoader.js"></script>
+  <script src="/sound.js"></script>
+  <script src="/neon3d.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
