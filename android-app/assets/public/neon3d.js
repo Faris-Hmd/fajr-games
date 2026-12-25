@@ -276,7 +276,7 @@
   }
 
   function getFfaSpawns(hx, hz) {
-    const sx = hx - 3.6, sz = hz - 3.6;
+    const sx = hx - 7.8, sz = hz - 7.8;
     return [
       { x: -sx, z:  sz },
       { x:  sx, z:  sz },
@@ -489,7 +489,7 @@
     if (arenaIdx === 1) {
       // DESERT — warm golden dunes + wind ripples + carved sand roads
       const bg = ctx.createRadialGradient(512, 512, 60, 512, 512, 720);
-      bg.addColorStop(0, '#DFAF6D'); bg.addColorStop(0.6, '#D5A25E'); bg.addColorStop(1, '#C5904E');
+      bg.addColorStop(0, '#C8924E'); bg.addColorStop(0.6, '#B88140'); bg.addColorStop(1, '#A26D32');
       ctx.fillStyle = bg; ctx.fillRect(0, 0, S, S);
       drawNoise(180, 'rgba(255,244,214,0.16)', 'rgba(176,122,56,0.12)', 18, 65);
       ctx.strokeStyle = 'rgba(255,238,195,0.22)'; ctx.lineWidth = 8;
@@ -501,9 +501,30 @@
         }
         ctx.stroke();
       }
-      drawCurveRoads('#B27E48', 'rgba(130,86,44,0.38)', 84, false);
-      ctx.fillStyle = '#c89f62'; ctx.beginPath(); ctx.arc(512, 512, 92, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#9c7848'; ctx.lineWidth = 10; ctx.stroke();
+      drawCurveRoads('#8F5C2C', 'rgba(98,62,28,0.44)', 86, false);
+      // Dual parallel carved tank-track ruts along the main curved roads
+      ctx.save();
+      ctx.strokeStyle = 'rgba(116, 74, 34, 0.42)';
+      ctx.lineWidth = 5;
+      ctx.setLineDash([7, 9]);
+      [-18, 18].forEach(off => {
+        ctx.beginPath(); ctx.arc(512, 512, 165 + off, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, 512 + off); ctx.bezierCurveTo(220, 440 + off, 320, 512 + off, 347, 512 + off); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(677, 512 + off); ctx.bezierCurveTo(704, 512 + off, 804, 584 + off, 1024, 512 + off); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(512 + off, 0); ctx.bezierCurveTo(448 + off, 190, 512 + off, 290, 512 + off, 347); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(512 + off, 677); ctx.bezierCurveTo(512 + off, 734, 576 + off, 834, 512 + off, 1024); ctx.stroke();
+      });
+      ctx.restore();
+      // Subtle scattered desert pebbles & dry brush specks
+      for (let i = 0; i < 160; i++) {
+        const px = (i * 173.9 + 51) % S;
+        const py = (i * 293.3 + 27) % S;
+        const pr = 1.8 + (i % 4) * 1.1;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(98, 70, 38, 0.34)' : i % 3 === 1 ? 'rgba(136, 104, 62, 0.28)' : 'rgba(116, 118, 66, 0.24)';
+        ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#c49658'; ctx.beginPath(); ctx.arc(512, 512, 92, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#926d3d'; ctx.lineWidth = 12; ctx.stroke();
     } else if (arenaIdx === 2) {
       // CITY — warm tiled sidewalk plazas + slate asphalt roads + crosswalks
       ctx.fillStyle = '#d3cbb9'; ctx.fillRect(0, 0, S, S);
@@ -705,6 +726,25 @@
     if (!window._sharedGltfLoader) window._sharedGltfLoader = new window.THREE.GLTFLoader();
     return window._sharedGltfLoader;
   }
+  function tunePbrMaterials(root, roughness, metalness, isColor = true) {
+    root.traverse((obj) => {
+      if (!obj.isMesh) return;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach((m) => {
+        if (!m || !m.isMeshStandardMaterial) return;
+        m.roughness = roughness;
+        m.metalness = metalness;
+        if (isColor && m.map) {
+          if ('colorSpace' in m.map && THREE.SRGBColorSpace) m.map.colorSpace = THREE.SRGBColorSpace;
+          else if (THREE.sRGBEncoding) m.map.encoding = THREE.sRGBEncoding;
+        }
+        m.needsUpdate = true;
+      });
+    });
+  }
+
   function loadGlbCached(url) {
     if (_glbCache.has(url)) return Promise.resolve(_glbCache.get(url));
     if (_glbLoading.has(url)) return _glbLoading.get(url);
@@ -1028,8 +1068,8 @@
 
     _setupThree() {
       this.scene = new THREE.Scene();
-      this.scene.background = new THREE.Color(0xDFBA82);
-      this.scene.fog = new THREE.FogExp2(0xDFBA82, 0.011);
+      this.scene.background = new THREE.Color(0xdcc296);
+      this.scene.fog = new THREE.FogExp2(0xdcc296, 0.008);
 
       const w = Math.max(300, this.container.clientWidth || 640);
       const h = Math.max(240, this.container.clientHeight || 360);
@@ -1061,18 +1101,22 @@
       this.renderer.setSize(w, h);
       this.renderer.shadowMap.enabled = true;
       this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      if ('outputColorSpace' in this.renderer && THREE.SRGBColorSpace) this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+      else if (THREE.sRGBEncoding) this.renderer.outputEncoding = THREE.sRGBEncoding;
       this.container.innerHTML = '';
       this.container.appendChild(this.renderer.domElement);
 
       // Warm Golden Hemisphere + Angled Directional Sun (2048x2048 long crisp shadows)
-      this.hemiLight = new THREE.HemisphereLight(0xFFE6B5, 0x7A4F2B, 0.38);
+      this.hemiLight = new THREE.HemisphereLight(0xffe8c2, 0x6e4a28, 0.38);
       this.scene.add(this.hemiLight);
 
-      this.sunLight = new THREE.DirectionalLight(0xFFD28E, 1.8);
+      this.sunLight = new THREE.DirectionalLight(0xffe0b2, 1.38);
       this.sunLight.position.set(34, 28, 22);
       this.sunLight.castShadow = true;
-      this.sunLight.shadow.mapSize.width = 2048;
-      this.sunLight.shadow.mapSize.height = 2048;
+      const _isMobileGpu = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (Math.min(window.innerWidth, window.innerHeight) < 600);
+      const _shadowSz = _isMobileGpu ? 1024 : 2048;
+      this.sunLight.shadow.mapSize.width = _shadowSz;
+      this.sunLight.shadow.mapSize.height = _shadowSz;
       this.sunLight.shadow.camera.near = 6;
       this.sunLight.shadow.camera.far = 140;
       const d = 22;
@@ -1080,7 +1124,7 @@
       this.sunLight.shadow.camera.right = d;
       this.sunLight.shadow.camera.top = d;
       this.sunLight.shadow.camera.bottom = -d;
-      this.sunLight.shadow.bias = -0.00035;
+      this.sunLight.shadow.bias = -0.0005;
       this.sunLight.shadow.normalBias = 0.025;
       this.sunLight.shadow.radius = 2.0;
       this.scene.add(this.sunLight.target);
@@ -1099,14 +1143,14 @@
       const fwdX = Math.sin(me.hullRot);
       const fwdZ = Math.cos(me.hullRot);
       const targetPos = new THREE.Vector3(
-        me.x - fwdX * 9.5,
-        4.8,
-        me.z - fwdZ * 9.5
+        me.x - fwdX * 8.4,
+        4.1,
+        me.z - fwdZ * 8.4
       );
       const lookTarget = new THREE.Vector3(
-        me.x + fwdX * 8.0,
-        1.4,
-        me.z + fwdZ * 8.0
+        me.x + fwdX * 8.5,
+        1.25,
+        me.z + fwdZ * 8.5
       );
 
       // Raycast from tank to desired camera so walls never block line of sight
@@ -1310,9 +1354,11 @@
       const pbrBase = `/textures/${biomeKey}`;
       if (idx === 1) {
         this.floorMat.map = this.floorTextures[1];
-        this.floorMat.normalMap = loadPbrTex('/textures/desert/ground_normal.webp', 4, 4, false);
-        this.floorMat.normalScale = new THREE.Vector2(0.26, 0.26);
-        this.floorMat.roughness = 0.94;
+        this.floorMat.normalMap = loadPbrTex('/textures/desert/ground_normal.webp', 5, 5, false);
+        this.floorMat.normalScale = new THREE.Vector2(0.32, 0.32);
+        this.floorMat.roughnessMap = loadPbrTex('/textures/desert/ground_roughness.webp', 5, 5, false);
+        this.floorMat.roughness = 0.92;
+        this.floorMat.metalness = 0.04;
       } else {
         this.floorMat.map = this.floorTextures[idx];
         this.floorMat.normalMap = loadPbrTex(`${pbrBase}/ground_normal.webp`, 20, 16, false);
@@ -1320,7 +1366,7 @@
         this.floorMat.roughness = 0.92;
       }
       if (this.floorMat.map && this.renderer?.capabilities?.getMaxAnisotropy) this.floorMat.map.anisotropy = this.renderer.capabilities.getMaxAnisotropy();
-      this.floorMat.roughnessMap = null;
+      if (idx !== 1) this.floorMat.roughnessMap = null;
       this.floorMat.emissive = new THREE.Color(0x000000);
       this.floorMat.emissiveMap = null;
       this.floorMat.emissiveIntensity = 0;
@@ -1333,7 +1379,7 @@
       // Per-biome Sky Dome, FogExp2, Hemisphere/Sun lighting & sandstone wall tint
       const ATMO = {
         0: { top: 0x5E9AC7, hor: 0xCBE4D8, fog: 0xC6DEC8, hemiSky: 0xE6F4FF, hemiGnd: 0x3D612D, sun: 0xFFF3D4, wall: 0xD2D6CE },
-        1: { top: 0x6D96BA, hor: 0xDFBA82, fog: 0xDFBA82, hemiSky: 0xFFE6B5, hemiGnd: 0x805632, sun: 0xFFD28E, wall: 0xD4AA75 },
+        1: { top: 0x6B95BA, hor: 0xdcc296, fog: 0xdcc296, hemiSky: 0xfff5e0, hemiGnd: 0x8d6e4c, sun: 0xffeedd, wall: 0xD4AA75 },
         2: { top: 0x5E748C, hor: 0xB8C2CC, fog: 0xB5BFC9, hemiSky: 0xDFE8F2, hemiGnd: 0x4E535C, sun: 0xF5F2EB, wall: 0xB4A99D },
         3: { top: 0x699BC8, hor: 0xD7EAF7, fog: 0xD4E6F4, hemiSky: 0xEEF7FF, hemiGnd: 0x6D8EAA, sun: 0xF5FAFF, wall: 0xBFD0DF },
         4: { top: 0x422A22, hor: 0x8F4C30, fog: 0x633928, hemiSky: 0xFFBC8A, hemiGnd: 0x2F201A, sun: 0xFFA76B, wall: 0x7A6E66 }
@@ -1382,7 +1428,7 @@
             const ang = (i / 16) * Math.PI * 2 + 0.14;
             const d = R + (i % 3) * 5.5;
             const tr = tpl.clone(true);
-            tr.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+            tunePbrMaterials(tr, 0.88, 0.05, true);
             tr.position.set(Math.cos(ang) * d, 0, Math.sin(ang) * d);
             tr.rotation.y = (i * 1.7) % (Math.PI * 2);
             tr.scale.setScalar(1.15 + (i % 3) * 0.2);
@@ -1391,19 +1437,29 @@
         });
         // Corner crates/barrels tucked strictly along outer edges (zero collider interference!)
         const props = [
-          [-this.halfX + 2.2, -this.halfZ + 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [ this.halfX - 2.2, -this.halfZ + 2.2, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [-this.halfX + 2.2,  this.halfZ - 2.2, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [ this.halfX - 2.2,  this.halfZ - 2.2, '/models/obstacles/hd_wooden_crate_stack.glb']
+          [-this.halfX + 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [ this.halfX - 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_barrel_drum_pair.glb'],
+          [-this.halfX + 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_barrel_drum_pair.glb'],
+          [ this.halfX - 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [-this.halfX + 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb'],
+          [ this.halfX - 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb'],
+          [ 0.0, -this.halfZ + 2.1, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [ 0.0,  this.halfZ - 2.1, '/models/obstacles/hd_barrel_drum_pair.glb'],
+          [-14.0, -this.halfZ + 2.2, '/models/obstacles/rock_boulder.glb'],
+          [ 14.0, -this.halfZ + 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [-14.0,  this.halfZ - 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
+          [ 14.0,  this.halfZ - 2.2, '/models/obstacles/rock_boulder.glb']
         ];
         props.forEach(([px, pz, url], i) => {
           loadGlbCached(url).then((tpl) => {
             if (!tpl || this.arena !== curA || !this.outerDecorGroup) return;
             const pr = tpl.clone(true);
-            pr.traverse(c => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+            const isBarrel = url.includes('barrel');
+            const isCrate = url.includes('crate');
+            tunePbrMaterials(pr, isBarrel ? 0.55 : 0.90, isBarrel ? 0.35 : 0.06, true);
             pr.position.set(px, 0, pz);
             pr.rotation.y = i * 1.1;
-            pr.scale.setScalar(0.85);
+            pr.scale.setScalar(isBarrel ? 0.56 : isCrate ? 0.52 : 0.80);
             this.outerDecorGroup.add(pr);
           });
         });
@@ -1427,24 +1483,25 @@
       const plinthColor = idx === 1 ? 0x997044 : idx === 2 ? 0x525864 : 0x697684;
 
       const OB_SPECS = {
-        '/models/obstacles/hd_fortified_stone_wall.glb': { sx: 3.91, sz: 1.44 },
-        '/models/obstacles/hd_heavy_cover_barrier.glb':  { sx: 3.62, sz: 1.35 },
-        '/models/obstacles/hd_sandbags_bunker.glb':      { sx: 3.66, sz: 1.90 },
-        '/models/obstacles/hd_jersey_barrier_city.glb':  { sx: 0.92, sz: 3.14, rotBase: Math.PI / 2 },
-        '/models/obstacles/hd_wooden_crate_stack.glb':   { sx: 2.28, sz: 1.46 },
-        '/models/obstacles/hd_barrel_drum_pair.glb':     { sx: 1.62, sz: 1.01 },
-        '/models/obstacles/rock_boulder.glb':            { sx: 1.79, sz: 1.48 },
-        '/models/obstacles/hd_ice_crystal_barricade.glb': { sx: 2.90, sz: 1.48 }
+        '/models/obstacles/hd_fortified_stone_wall.glb':  { sx: 3.91, sz: 1.44, maxY: 0.95 },
+        '/models/obstacles/hd_heavy_cover_barrier.glb':   { sx: 3.62, sz: 1.35, maxY: 0.95 },
+        '/models/obstacles/hd_sandbags_bunker.glb':       { sx: 3.66, sz: 1.90, maxY: 1.05 },
+        '/models/obstacles/hd_jersey_barrier_city.glb':   { sx: 0.92, sz: 3.14, rotBase: Math.PI / 2, maxY: 0.92 },
+        '/models/obstacles/hd_wooden_crate_stack.glb':    { sx: 2.28, sz: 1.46, maxY: 0.58 },
+        '/models/obstacles/hd_barrel_drum_pair.glb':      { sx: 1.62, sz: 1.01, maxY: 0.58 },
+        '/models/obstacles/rock_boulder.glb':             { sx: 1.79, sz: 1.48, maxY: 0.95 },
+        '/models/obstacles/hd_ice_crystal_barricade.glb': { sx: 2.90, sz: 1.48, maxY: 1.0 }
       };
       const mountHdProp = (url, x, z, targetW, targetD, rotY, fallbackObjs, obGroup, aoParentIdx) => {
         loadGlbCached(url).then((tpl) => {
           if (!tpl || !obGroup || this.arena !== aoParentIdx) return;
           const clone = tpl.clone(true);
-          clone.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
-          const sp = OB_SPECS[url] || { sx: 2.0, sz: 2.0 };
-          const scX = Math.max(0.45, targetW / sp.sx);
-          const scZ = Math.max(0.45, targetD / sp.sz);
-          const scY = Math.max(0.75, Math.min(1.35, (scX + scZ) * 0.52));
+          const isMetalProp = url.includes('barrel');
+          tunePbrMaterials(clone, isMetalProp ? 0.55 : 0.90, isMetalProp ? 0.35 : 0.06, true);
+          const sp = OB_SPECS[url] || { sx: 2.0, sz: 2.0, maxY: 0.95 };
+          const scX = Math.max(0.45, Math.min(isMetalProp ? 0.92 : 2.2, targetW / sp.sx));
+          const scZ = Math.max(0.45, Math.min(isMetalProp ? 0.92 : 2.2, targetD / sp.sz));
+          const scY = Math.max(0.45, Math.min(sp.maxY || 0.95, (scX + scZ) * 0.48));
           clone.scale.set(scX, scY, scZ);
           clone.rotation.y = rotY + (sp.rotBase || 0);
           clone.position.set(x, 0, z);
@@ -2298,9 +2355,7 @@
       loadGlbCached(`/models/tanks/hd_tank_${hdCol}.glb`).then((tpl) => {
         if (!tpl || !this.tankMeshes.has(t.id)) return;
         const clone = tpl.clone(true);
-        clone.traverse((obj) => {
-          if (obj.isMesh) { obj.castShadow = true; obj.receiveShadow = true; }
-        });
+        tunePbrMaterials(clone, 0.44, 0.40, true);
         clone.scale.setScalar(HD_TANK_SCALE);
         const hdTurret = clone.getObjectByName('Turret');
         const hdBarrel = clone.getObjectByName('Barrel');
@@ -3335,7 +3390,7 @@
         this.scene.environment = tex;
       }
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      this.renderer.toneMappingExposure = 0.96;
+      this.renderer.toneMappingExposure = 0.62;
     }
 
 

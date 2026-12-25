@@ -4950,3 +4950,76 @@ body.neon-fullscreen .game-top-row .game-exit-btn {
   bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)) !important;
   right: max(18px, calc(env(safe-area-inset-right) + 12px)) !important;
 }
+
+/* ============================================================================
+   v49 TEAM-THEMED GLASS BATTLE HUD (matches reference photo layout)
+   ============================================================================ */
+#viewNeon {
+  --team-accent: #3B82F6;
+  --team-deep: #1E3A5F;
+  --team-glow: rgba(59, 130, 246, 0.38);
+}
+#viewNeon[data-team="B"] {
+  --team-accent: #EF4444;
+  --team-deep: #5F1E22;
+  --team-glow: rgba(239, 68, 68, 0.38);
+}
+#viewNeon[data-team="B"] .neon-act-btn.btn-rocket {
+  background: radial-gradient(circle at 35% 30%, #f87171, #dc2626 58%, #7f1d1d 100%) !important;
+}
+
+/* Sleek beveled top-center scoreboard matching team accent */
+.tank-micro-bar {
+  background: linear-gradient(180deg, rgba(16, 26, 38, 0.86), rgba(10, 16, 24, 0.90)) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(10px) !important;
+  padding: 5px 14px !important;
+}
+
+/* Team-themed active weapon pill tucked cleanly next to circular radar */
+.neon-weapon-pill {
+  background: linear-gradient(135deg, rgba(24, 52, 92, 0.90), rgba(10, 18, 28, 0.92)) !important;
+  border: 1.5px solid var(--team-accent) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.34), 0 0 12px var(--team-glow) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 14px !important;
+}
+
+/* Team-themed circular radar bezel */
+.neon-minimap-wrap {
+  background: linear-gradient(135deg, rgba(12, 22, 34, 0.72), rgba(6, 12, 20, 0.78)) !important;
+  border: 2px solid var(--team-accent) !important;
+  box-shadow: 0 0 16px var(--team-glow), 0 6px 20px rgba(0, 0, 0, 0.42), inset 0 0 10px rgba(0,0,0,0.45) !important;
+}
+
+/* Glassy circular action buttons with team accents */
+.neon-act-btn.btn-rocket {
+  background: radial-gradient(circle at 35% 30%, #60a5fa, #1d4ed8 58%, #1e3a8a 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow: 0 0 22px var(--team-glow), 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 2px 6px rgba(255,255,255,0.28) !important;
+}
+.neon-act-btn.btn-dash {
+  background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.88), rgba(14, 72, 118, 0.90)) !important;
+  border: 1.5px solid rgba(186, 230, 253, 0.62) !important;
+}
+.neon-act-btn.btn-freeze:not(.is-empty) {
+  background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.92), rgba(12, 74, 110, 0.92)) !important;
+  border: 1.5px solid rgba(125, 211, 252, 0.8) !important;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.45), 0 6px 16px rgba(0,0,0,0.35) !important;
+}
+.neon-act-btn.btn-repair:not(.is-empty) {
+  background: radial-gradient(circle at 35% 30%, rgba(74, 222, 128, 0.90), rgba(20, 83, 45, 0.92)) !important;
+  border: 1.5px solid rgba(134, 239, 172, 0.8) !important;
+}
+.neon-act-btn.is-empty {
+  opacity: 0.48 !important;
+}
+
+/* High-clarity pause button matching team accent */
+.btn-neon-pause,
+#btnNeonPause {
+  background: linear-gradient(180deg, var(--team-deep), rgba(10, 16, 24, 0.86)) !important;
+  border: 1.5px solid var(--team-accent) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36) !important;
+}
