@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'tahaddi-mufradat-v51';
+const CACHE_NAME = 'tahaddi-mufradat-v52';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
