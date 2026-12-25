@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'tahaddi-mufradat-v53';
+const CACHE_NAME = 'tahaddi-mufradat-v54';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -27,6 +27,16 @@ const STATIC_ASSETS = [
   '/assets/ui/solo-menu/icon_free_battle_medal.png',
   '/assets/ui/solo-menu/icon_capture_flag.png',
   '/assets/ui/solo-menu/btn_gold_play.png',
+  '/assets/models/obstacles/broken_mudbrick_wall_01.glb',
+  '/assets/models/obstacles/desert_bunker_corner.glb',
+  '/assets/models/obstacles/sandbag_cluster.glb',
+  '/assets/models/obstacles/desert_rock_cluster.glb',
+  '/assets/models/obstacles/concrete_barrier.glb',
+  '/assets/models/tiles/tile_sand_flat.glb',
+  '/assets/models/tiles/tile_sand_road_straight.glb',
+  '/assets/models/tiles/tile_sandstone_paved.glb',
+  '/assets/models/tiles/tile_sand_platform.glb',
+  '/assets/models/tiles/tile_sand_edge_curb.glb',
   '/icons/icon-512.jpg',
   '/icons/home-bg.jpg',
   '/sfx/shot-pistol-1.mp3',

@@ -26,8 +26,13 @@
   const CTF_WIN_SCORE = 3;
   const FLAG_AUTO_RETURN = 15.0;
 
-  const C = (x, z, r) => ({ x, z, r });
-  const B = (x, z, hw, hd) => ({ x, z, hw, hd });
+  const C = (x, z, r, kind) => (kind ? { x, z, r, kind } : { x, z, r });
+  const B = (x, z, hw, hd, kind, rot) => {
+    const o = { x, z, hw, hd };
+    if (kind) o.kind = kind;
+    if (rot !== undefined) o.rot = rot;
+    return o;
+  };
   const T = (x, z, style, r = 1.15) => ({ x, z, r, style });
 
   // 3 Distinct Larger Arenas — each with dense FFA layout AND symmetric CTF layout!
@@ -92,44 +97,58 @@
       ground: 0xc99a5b,
       wall: 0xb08455,
       obs: [
-        B(0, 0, 2.4, 2.4),
-        B(-9.5, -4.2, 0.75, 2.7),
-        B( 9.5,  4.2, 0.75, 2.7),
-        B(-4.2, -9.5, 2.7, 0.75),
-        B( 4.2,  9.5, 2.7, 0.75),
-        B(-14.2, -12.0, 2.6, 0.7),
-        B( 14.2,  12.0, 2.6, 0.7),
-        B(-14.2,  12.0, 0.7, 2.6),
-        B( 14.2, -12.0, 0.7, 2.6),
-        C(-12.5,  3.5, 1.5),
-        C( 12.5, -3.5, 1.5),
-        C(  3.5, -15.0, 1.4),
-        C( -3.5,  15.0, 1.4),
-        B(-15.5,  0.0, 0.7, 2.2),
-        B( 15.5,  0.0, 0.7, 2.2)
+        // 4 Tactical L-shaped corner bunkers framing the open central combat platform (0,0)
+        B(-10.0, -10.0, 1.75, 1.55, 'bunker', 0),
+        B( 10.0, -10.0, 1.75, 1.55, 'bunker', Math.PI / 2),
+        B( 10.0,  10.0, 1.75, 1.55, 'bunker', Math.PI),
+        B(-10.0,  10.0, 1.75, 1.55, 'bunker', -Math.PI / 2),
+        // 4 Mid-range broken mudbrick walls guarding approaches along the main tank lanes
+        B(  0.0, -14.0, 2.45, 0.55, 'mudbrick', 0),
+        B(  0.0,  14.0, 2.45, 0.55, 'mudbrick', Math.PI),
+        B(-14.0,   0.0, 0.55, 2.45, 'mudbrick', Math.PI / 2),
+        B( 14.0,   0.0, 0.55, 2.45, 'mudbrick', -Math.PI / 2),
+        // 4 Military concrete barriers creating angled lane cover
+        B(-20.0,  -8.0, 0.55, 1.38, 'concrete', Math.PI / 2),
+        B( 20.0,   8.0, 0.55, 1.38, 'concrete', Math.PI / 2),
+        B( -8.0,  20.0, 1.38, 0.55, 'concrete', 0),
+        B(  8.0, -20.0, 1.38, 0.55, 'concrete', 0),
+        // 4 Tactical sandbag clusters on outer diagonals
+        B(-18.5,  16.5, 1.4, 0.52, 'sandbag', 0),
+        B( 18.5, -16.5, 1.4, 0.52, 'sandbag', Math.PI),
+        B(-18.5, -16.5, 1.4, 0.52, 'sandbag', 0),
+        B( 18.5,  16.5, 1.4, 0.52, 'sandbag', Math.PI),
+        // 4 Natural desert rock outcrops breaking up outer flanks
+        C(-22.0,   6.0, 1.25, 'rock'),
+        C( 22.0,  -6.0, 1.25, 'rock'),
+        C(  6.0,  22.0, 1.25, 'rock'),
+        C( -6.0, -22.0, 1.25, 'rock')
       ],
       ctfObs: [
-        B(0, 0, 2.2, 2.6),
-        C(0, -10.5, 1.55),
-        C(0,  10.5, 1.55),
-        B(-8.8,  -5.5, 2.6, 0.75),
-        B( 8.8,  -5.5, 2.6, 0.75),
-        B(-8.8,   5.5, 2.6, 0.75),
-        B( 8.8,   5.5, 2.6, 0.75),
-        B(-15.8,  0.0, 0.75, 3.0),
-        B( 15.8,  0.0, 0.75, 3.0),
-        C(-14.5, -13.0, 1.5),
-        C( 14.5, -13.0, 1.5),
-        C(-14.5,  13.0, 1.5),
-        C( 14.5,  13.0, 1.5),
-        B(-21.2, -6.5, 0.75, 2.5),
-        B(-21.2,  6.5, 0.75, 2.5),
-        B( 21.2, -6.5, 0.75, 2.5),
-        B( 21.2,  6.5, 0.75, 2.5),
-        B(-25.0, -13.0, 2.2, 0.7),
-        B(-25.0,  13.0, 2.2, 0.7),
-        B( 25.0, -13.0, 2.2, 0.7),
-        B( 25.0,  13.0, 2.2, 0.7)
+        // Flanking corner bunkers guarding midfield around the open central sandstone platform
+        B(-10.0,  -9.5, 1.75, 1.55, 'bunker', 0),
+        B( 10.0,  -9.5, 1.75, 1.55, 'bunker', Math.PI / 2),
+        B( 10.0,   9.5, 1.75, 1.55, 'bunker', Math.PI),
+        B(-10.0,   9.5, 1.75, 1.55, 'bunker', -Math.PI / 2),
+        // Mid-lane broken mudbrick cover walls
+        B(-16.0,   0.0, 0.55, 2.45, 'mudbrick', Math.PI / 2),
+        B( 16.0,   0.0, 0.55, 2.45, 'mudbrick', -Math.PI / 2),
+        B(  0.0, -14.0, 2.45, 0.55, 'mudbrick', 0),
+        B(  0.0,  14.0, 2.45, 0.55, 'mudbrick', Math.PI),
+        // Defensive concrete barriers protecting flag approaches
+        B(-24.0,  -7.5, 0.55, 1.38, 'concrete', Math.PI / 2),
+        B(-24.0,   7.5, 0.55, 1.38, 'concrete', Math.PI / 2),
+        B( 24.0,  -7.5, 0.55, 1.38, 'concrete', Math.PI / 2),
+        B( 24.0,   7.5, 0.55, 1.38, 'concrete', Math.PI / 2),
+        // Outer sandbag nests
+        B(-28.0, -16.0, 1.4, 0.52, 'sandbag', 0),
+        B(-28.0,  16.0, 1.4, 0.52, 'sandbag', Math.PI),
+        B( 28.0, -16.0, 1.4, 0.52, 'sandbag', 0),
+        B( 28.0,  16.0, 1.4, 0.52, 'sandbag', Math.PI),
+        // Rock outcrops along flanks
+        C(-16.5, -16.5, 1.25, 'rock'),
+        C( 16.5, -16.5, 1.25, 'rock'),
+        C(-16.5,  16.5, 1.25, 'rock'),
+        C( 16.5,  16.5, 1.25, 'rock')
       ]
     },
     {
@@ -760,6 +779,63 @@
     });
   }
 
+  // Generate seamless world-scale box-projected UVs on GLB meshes lacking TEXCOORD_0
+  function ensureBoxUVs(geo, uvScale = 0.45) {
+    if (!geo || geo.attributes.uv || !geo.attributes.position) return;
+    const pos = geo.attributes.position;
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    const norm = geo.attributes.normal;
+    const uvs = new Float32Array(pos.count * 2);
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const ax = Math.abs(norm.getX(i)), ay = Math.abs(norm.getY(i)), az = Math.abs(norm.getZ(i));
+      let u = 0, v = 0;
+      if (ay >= ax && ay >= az) { u = x * uvScale; v = z * uvScale; }
+      else if (ax >= az)        { u = z * uvScale; v = y * uvScale; }
+      else                      { u = x * uvScale; v = y * uvScale; }
+      uvs[i * 2] = u;
+      uvs[i * 2 + 1] = v;
+    }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  }
+
+  // Wrap/center a cloned GLB so X/Z sit centered on origin and minY sits flush at y=0
+  function prepareDesertGlb(clone, opts = {}) {
+    const { centerXZ = true, alignY = true, uvScale = 0.45, mapUrl = null, normalUrl = null, roughnessUrl = null, roughness = 0.90, metalness = 0.05, envIntensity = 0.14, tintHex = 0xffffff, normalScale = 0.55 } = opts;
+    const box = new THREE.Box3().setFromObject(clone);
+    if (!box.isEmpty()) {
+      const cx = centerXZ ? (box.min.x + box.max.x) * 0.5 : 0;
+      const cz = centerXZ ? (box.min.z + box.max.z) * 0.5 : 0;
+      const minY = alignY ? box.min.y : 0;
+      clone.traverse((obj) => {
+        if (!obj.isMesh || !obj.geometry) return;
+        obj.geometry = obj.geometry.clone();
+        obj.geometry.translate(-cx, -minY, -cz);
+        ensureBoxUVs(obj.geometry, uvScale);
+      });
+    }
+    const mapTex = mapUrl ? loadPbrTex(mapUrl, 1, 1, true) : null;
+    const normTex = normalUrl ? loadPbrTex(normalUrl, 1, 1, false) : null;
+    const roughTex = roughnessUrl ? loadPbrTex(roughnessUrl, 1, 1, false) : null;
+    clone.traverse((obj) => {
+      if (!obj.isMesh) return;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      const mat = new THREE.MeshStandardMaterial({
+        color: tintHex,
+        map: mapTex,
+        normalMap: normTex,
+        normalScale: new THREE.Vector2(normalScale, normalScale),
+        roughnessMap: roughTex,
+        roughness,
+        metalness,
+        envMapIntensity: envIntensity
+      });
+      obj.material = mat;
+    });
+    return clone;
+  }
+
   function loadGlbCached(url) {
     if (_glbCache.has(url)) return Promise.resolve(_glbCache.get(url));
     if (_glbLoading.has(url)) return _glbLoading.get(url);
@@ -1133,8 +1209,8 @@
       this.sunLight.shadow.mapSize.width = _shadowSz;
       this.sunLight.shadow.mapSize.height = _shadowSz;
       this.sunLight.shadow.camera.near = 6;
-      this.sunLight.shadow.camera.far = 145;
-      const d = 26;
+      this.sunLight.shadow.camera.far = 155;
+      const d = 30;
       this.sunLight.shadow.camera.left = -d;
       this.sunLight.shadow.camera.right = d;
       this.sunLight.shadow.camera.top = d;
@@ -1294,73 +1370,167 @@
       const a = ARENAS[idx];
       this.arena = idx;
       const baseObs = (this.mode === 'ctf' && a.ctfObs) ? a.ctfObs : a.obs;
-      const extraOuter = (idx <= 2) ? [
+      const extraOuter = idx === 1 ? [
+        B(-25.5, -18.0, 2.4, 0.55, 'mudbrick', 0), B(25.5, -18.0, 2.4, 0.55, 'mudbrick', Math.PI),
+        B(-25.5,  18.0, 2.4, 0.55, 'mudbrick', 0), B(25.5,  18.0, 2.4, 0.55, 'mudbrick', Math.PI),
+        C(-26.5,   0.0, 1.3, 'rock'), C(26.5,  0.0, 1.3, 'rock'),
+        B(  0.0, -24.0, 1.4, 0.52, 'sandbag', 0), B(0.0,  24.0, 1.4, 0.52, 'sandbag', Math.PI)
+      ] : (idx <= 2) ? [
         B(-25.5, -18.0, 2.6, 0.8), B(25.5, -18.0, 2.6, 0.8),
         B(-25.5,  18.0, 2.6, 0.8), B(25.5,  18.0, 2.6, 0.8),
         C(-26.5,  0.0, 1.5), C(26.5,  0.0, 1.5),
         B(0.0, -22.5, 3.0, 0.8), B(0.0,  22.5, 3.0, 0.8)
       ] : [];
       this.obstacles = this.mode === 'ctf'
-        ? [...baseObs, C(-34.0, -14.0, 1.5), C(34.0, -14.0, 1.5), C(-34.0, 14.0, 1.5), C(34.0, 14.0, 1.5)]
+        ? [...baseObs, C(-34.0, -14.0, 1.35, idx === 1 ? 'rock' : undefined), C(34.0, -14.0, 1.35, idx === 1 ? 'rock' : undefined), C(-34.0, 14.0, 1.35, idx === 1 ? 'rock' : undefined), C(34.0, 14.0, 1.35, idx === 1 ? 'rock' : undefined)]
         : [...baseObs, ...extraOuter];
       if (!this.aoTex) this.aoTex = createAoShadowTexture();
 
       while (this.obGroup.children.length > 0) {
         this.obGroup.remove(this.obGroup.children[0]);
       }
-      // Build modular 4x4 GLB tile floor (surface at y=0.0) for the active biome
+      // Build instanced modular 4x4m GLB tile floor (surface at y=0.0, 5 InstancedMesh draw calls!) for Desert
       if (!this.tileGroup) {
         this.tileGroup = new THREE.Group();
         this.scene.add(this.tileGroup);
       }
       while (this.tileGroup.children.length > 0) {
-        this.tileGroup.remove(this.tileGroup.children[0]);
+        const ch = this.tileGroup.children[0];
+        this.tileGroup.remove(ch);
+        if (ch.isInstancedMesh && ch.dispose) ch.dispose();
       }
-      const TILE_BIOMES = {
-        0: { base: 'tile_meadow_grass', path: 'tile_meadow_path_straight', corner: 'tile_meadow_path_corner' },
-        1: { base: 'tile_desert_sand',  path: 'tile_desert_path_straight', corner: 'tile_desert_path_straight' },
-        2: { base: 'tile_city_asphalt', path: 'tile_city_crosswalk',       corner: 'tile_city_sidewalk' },
-        3: { base: 'tile_ice_snow',     path: 'tile_ice_cobble_path',      corner: 'tile_ice_frozen_pond' },
-        4: { base: 'tile_volcano_basalt', path: 'tile_volcano_path',       corner: 'tile_volcano_path' }
-      };
-      const tSet = TILE_BIOMES[idx] || TILE_BIOMES[0];
+      if (this.floorMesh) this.floorMesh.position.y = -0.325;
       const curTileArena = idx;
-      const tUrls = [
-        `/models/tiles/${tSet.base}.glb`,
-        `/models/tiles/${tSet.path}.glb`,
-        `/models/tiles/${tSet.corner}.glb`
-      ];
-      if (false) Promise.all(tUrls.map(u => loadGlbCached(u))).then(([baseTpl, pathTpl, cornerTpl]) => {
-        if (!baseTpl || this.arena !== curTileArena || !this.tileGroup) return;
-        const step = 4.0;
-        const nx = Math.ceil(this.halfX / step);
-        const nz = Math.ceil(this.halfZ / step);
-        for (let ix = -nx; ix <= nx; ix++) {
-          for (let iz = -nz; iz <= nz; iz++) {
-            const tx = ix * step;
-            const tz = iz * step;
-            if (Math.abs(tx) > this.halfX + 1.5 || Math.abs(tz) > this.halfZ + 1.5) continue;
-            const isMainX = Math.abs(iz) === 0;
-            const isMainZ = Math.abs(ix) === 0;
-            const isEdge = Math.abs(ix) === nx || Math.abs(iz) === nz;
-            let tpl = baseTpl;
-            let rotY = 0;
-            if (idx === 3 && Math.abs(ix) <= 1 && Math.abs(iz) <= 1 && cornerTpl) {
-              tpl = cornerTpl; // frozen pond center in Ice Castle!
-            } else if (idx === 2 && isEdge && cornerTpl) {
-              tpl = cornerTpl; // sidewalk edges in City!
-            } else if ((isMainX || isMainZ) && pathTpl) {
-              tpl = pathTpl;
-              rotY = isMainZ && !isMainX ? Math.PI / 2 : 0;
+      if (idx === 1) {
+        const desertTileUrls = [
+          '/assets/models/tiles/tile_sand_flat.glb',
+          '/assets/models/tiles/tile_sand_road_straight.glb',
+          '/assets/models/tiles/tile_sandstone_paved.glb',
+          '/assets/models/tiles/tile_sand_platform.glb',
+          '/assets/models/tiles/tile_sand_edge_curb.glb'
+        ];
+        Promise.all(desertTileUrls.map(u => loadGlbCached(u))).then(([flatTpl, roadTpl, pavedTpl, platTpl, curbTpl]) => {
+          if (!flatTpl || this.arena !== curTileArena || !this.tileGroup) return;
+          const step = 4.0;
+          const nx = Math.round((this.halfX * 2) / step);
+          const nz = Math.round((this.halfZ * 2) / step);
+          const buckets = { flat: [], road: [], paved: [], platform: [], curb: [] };
+          const maxAniso = this.renderer?.capabilities?.getMaxAnisotropy ? Math.min(8, this.renderer.capabilities.getMaxAnisotropy()) : 4;
+
+          for (let ix = 0; ix < nx; ix++) {
+            for (let iz = 0; iz < nz; iz++) {
+              const tx = -this.halfX + step * 0.5 + ix * step;
+              const tz = -this.halfZ + step * 0.5 + iz * step;
+              const isNorth = iz === 0;
+              const isSouth = iz === nz - 1;
+              const isWest  = ix === 0;
+              const isEast  = ix === nx - 1;
+
+              // 1. Perimeter inner curbs hugging all 4 walls
+              if (isNorth || isSouth || isWest || isEast) {
+                const rotY = isNorth ? 0 : isSouth ? Math.PI : isWest ? Math.PI / 2 : -Math.PI / 2;
+                buckets.curb.push({ x: tx, y: 0, z: tz, rotY, sy: 1.0 });
+                continue;
+              }
+              // 2. Central focal platform (0,0) surrounded by sandstone paved combat plaza
+              if (Math.abs(tx) <= 2.2 && Math.abs(tz) <= 2.2) {
+                buckets.platform.push({ x: tx, y: 0, z: tz, rotY: 0, sy: 0.44 });
+                continue;
+              }
+              if (Math.abs(tx) <= 6.2 && Math.abs(tz) <= 6.2) {
+                buckets.paved.push({ x: tx, y: 0, z: tz, rotY: ((ix + iz) % 2) * (Math.PI / 2), sy: 1.0 });
+                continue;
+              }
+              // 3. Main tank road lanes connecting spawns & flanks into center combat plaza
+              const isCenterZLane = Math.abs(tx) <= 2.2;
+              const isCenterXLane = Math.abs(tz) <= 2.2;
+              const isFlankZLane = this.mode === 'ffa' && Math.abs(Math.abs(tx) - 16.0) <= 2.2 && Math.abs(tz) <= 24.5;
+              const isFlankXLane = Math.abs(Math.abs(tz) - (this.mode === 'ctf' ? 12.0 : 16.0)) <= 2.2 && Math.abs(tx) <= (this.mode === 'ctf' ? 34.5 : 24.5);
+              if (isCenterZLane || isFlankZLane) {
+                buckets.road.push({ x: tx, y: 0, z: tz, rotY: 0, sy: 1.0 });
+                continue;
+              }
+              if (isCenterXLane || isFlankXLane) {
+                buckets.road.push({ x: tx, y: 0, z: tz, rotY: Math.PI / 2, sy: 1.0 });
+                continue;
+              }
+              // 4. Base desert sand floor tile (uniform orientation so wind ripples flow seamlessly across edges!)
+              buckets.flat.push({ x: tx, y: 0, z: tz, rotY: 0, sy: 1.0 });
             }
-            const tile = tpl.clone(true);
-            tile.traverse((m) => { if (m.isMesh) { m.receiveShadow = true; m.castShadow = false; } });
-            tile.position.set(tx, -0.01, tz);
-            if (rotY) tile.rotation.y = rotY;
-            this.tileGroup.add(tile);
           }
-        }
-      });
+
+          const extractGeo = (tpl, uvScale) => {
+            let found = null;
+            tpl.traverse((o) => { if (!found && o.isMesh && o.geometry) found = o.geometry; });
+            if (!found) return null;
+            const g = found.clone();
+            ensureBoxUVs(g, uvScale);
+            return g;
+          };
+          const buildInstanced = (tpl, items, cfg) => {
+            if (!tpl || !items.length) return;
+            const geo = extractGeo(tpl, cfg.uvScale || 0.25);
+            if (!geo) return;
+            const mapTex = cfg.map ? loadPbrTex(cfg.map, 1, 1, true) : null;
+            const normTex = cfg.normal ? loadPbrTex(cfg.normal, 1, 1, false) : null;
+            const roughTex = cfg.roughnessMap ? loadPbrTex(cfg.roughnessMap, 1, 1, false) : null;
+            if (mapTex) mapTex.anisotropy = maxAniso;
+            const mat = new THREE.MeshStandardMaterial({
+              color: cfg.color,
+              map: mapTex,
+              normalMap: normTex,
+              normalScale: new THREE.Vector2(cfg.normalScale || 0.35, cfg.normalScale || 0.35),
+              roughnessMap: roughTex,
+              roughness: cfg.roughness ?? 0.94,
+              metalness: cfg.metalness ?? 0.03,
+              envMapIntensity: cfg.envIntensity ?? 0.09
+            });
+            const im = new THREE.InstancedMesh(geo, mat, items.length);
+            im.receiveShadow = true;
+            im.castShadow = !!cfg.castShadow;
+            const dummy = new THREE.Object3D();
+            for (let k = 0; k < items.length; k++) {
+              const it = items[k];
+              dummy.position.set(it.x, it.y, it.z);
+              dummy.rotation.set(0, it.rotY, 0);
+              dummy.scale.set(1, it.sy, 1);
+              dummy.updateMatrix();
+              im.setMatrixAt(k, dummy.matrix);
+            }
+            im.instanceMatrix.needsUpdate = true;
+            this.tileGroup.add(im);
+          };
+
+          buildInstanced(flatTpl, buckets.flat, {
+            map: '/textures/desert/ground_albedo.webp',
+            normal: '/textures/desert/ground_normal.webp',
+            roughnessMap: '/textures/desert/ground_roughness.webp',
+            color: 0xD2A060, roughness: 0.96, metalness: 0.02, envIntensity: 0.07, normalScale: 0.28, uvScale: 0.25, castShadow: false
+          });
+          buildInstanced(roadTpl, buckets.road, {
+            map: '/textures/desert/path_albedo.webp',
+            normal: '/textures/desert/path_normal.webp',
+            color: 0xA8743E, roughness: 0.95, metalness: 0.02, envIntensity: 0.08, normalScale: 0.42, uvScale: 0.25, castShadow: false
+          });
+          buildInstanced(pavedTpl, buckets.paved, {
+            map: '/textures/desert/wall_albedo.webp',
+            normal: '/textures/desert/wall_normal.webp',
+            color: 0xC6975E, roughness: 0.90, metalness: 0.05, envIntensity: 0.11, normalScale: 0.48, uvScale: 0.32, castShadow: false
+          });
+          buildInstanced(platTpl, buckets.platform, {
+            map: '/textures/desert/wall_albedo.webp',
+            normal: '/textures/desert/wall_normal.webp',
+            color: 0xD4A66A, roughness: 0.88, metalness: 0.05, envIntensity: 0.14, normalScale: 0.52, uvScale: 0.35, castShadow: true
+          });
+          buildInstanced(curbTpl, buckets.curb, {
+            map: '/textures/desert/wall_albedo.webp',
+            normal: '/textures/desert/wall_normal.webp',
+            color: 0xBF8E54, roughness: 0.92, metalness: 0.04, envIntensity: 0.12, normalScale: 0.55, uvScale: 0.35, castShadow: true
+          });
+          // Drop base plane slightly below y=0 modular tiles to prevent any z-fighting
+          if (this.floorMesh) this.floorMesh.position.y = -0.38;
+        });
+      }
       this.pondGroup.visible = a.pond > 0;
       if (!this.floorTextures[idx]) {
         this.floorTextures[idx] = createArenaFloorTexture(idx);
@@ -1485,33 +1655,58 @@
             }
           }
         });
-        // Sandstone corner crates/barrels/sandbags tucked strictly along outer edges (zero collider interference!)
-        const props = [
-          [-this.halfX + 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [ this.halfX - 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [-this.halfX + 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [ this.halfX - 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [-this.halfX + 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb'],
-          [ this.halfX - 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb'],
-          [ 0.0, -this.halfZ + 2.1, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [ 0.0,  this.halfZ - 2.1, '/models/obstacles/hd_barrel_drum_pair.glb'],
-          [-14.0, -this.halfZ + 2.2, '/models/obstacles/rock_boulder.glb'],
-          [ 14.0, -this.halfZ + 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [-14.0,  this.halfZ - 2.2, '/models/obstacles/hd_wooden_crate_stack.glb'],
-          [ 14.0,  this.halfZ - 2.2, '/models/obstacles/rock_boulder.glb']
+        // Wall-base props breaking up flat transitions along perimeter edges (sandbag_cluster & desert_rock_cluster in Desert!)
+        const props = idx === 1 ? [
+          [-this.halfX + 2.0, -this.halfZ + 2.0, '/assets/models/obstacles/desert_rock_cluster.glb', 0.4],
+          [ this.halfX - 2.0, -this.halfZ + 2.0, '/assets/models/obstacles/sandbag_cluster.glb', -Math.PI / 4],
+          [-this.halfX + 2.0,  this.halfZ - 2.0, '/assets/models/obstacles/sandbag_cluster.glb', Math.PI / 4],
+          [ this.halfX - 2.0,  this.halfZ - 2.0, '/assets/models/obstacles/desert_rock_cluster.glb', 2.2],
+          [-this.halfX + 1.8, -10.0, '/assets/models/obstacles/sandbag_cluster.glb', Math.PI / 2],
+          [ this.halfX - 1.8,  10.0, '/assets/models/obstacles/sandbag_cluster.glb', -Math.PI / 2],
+          [-12.0, -this.halfZ + 1.8, '/assets/models/obstacles/desert_rock_cluster.glb', 0.9],
+          [ 12.0, -this.halfZ + 1.8, '/assets/models/obstacles/sandbag_cluster.glb', 0],
+          [-12.0,  this.halfZ - 1.8, '/assets/models/obstacles/sandbag_cluster.glb', Math.PI],
+          [ 12.0,  this.halfZ - 1.8, '/assets/models/obstacles/desert_rock_cluster.glb', 1.7],
+          [-this.halfX + 2.0,  12.0, '/models/obstacles/hd_wooden_crate_stack.glb', 0.3],
+          [ this.halfX - 2.0, -12.0, '/models/obstacles/hd_barrel_drum_pair.glb', 1.1]
+        ] : [
+          [-this.halfX + 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_wooden_crate_stack.glb', 0],
+          [ this.halfX - 2.0, -this.halfZ + 2.0, '/models/obstacles/hd_barrel_drum_pair.glb', 1.1],
+          [-this.halfX + 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_barrel_drum_pair.glb', 2.2],
+          [ this.halfX - 2.0,  this.halfZ - 2.0, '/models/obstacles/hd_wooden_crate_stack.glb', 3.3],
+          [-this.halfX + 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb', 0],
+          [ this.halfX - 2.1,  0.0, '/models/obstacles/hd_sandbags_bunker.glb', Math.PI],
+          [ 0.0, -this.halfZ + 2.1, '/models/obstacles/hd_wooden_crate_stack.glb', 0],
+          [ 0.0,  this.halfZ - 2.1, '/models/obstacles/hd_barrel_drum_pair.glb', 0],
+          [-14.0, -this.halfZ + 2.2, '/models/obstacles/rock_boulder.glb', 0.5],
+          [ 14.0, -this.halfZ + 2.2, '/models/obstacles/hd_wooden_crate_stack.glb', 1.2],
+          [-14.0,  this.halfZ - 2.2, '/models/obstacles/hd_wooden_crate_stack.glb', 2.1],
+          [ 14.0,  this.halfZ - 2.2, '/models/obstacles/rock_boulder.glb', 2.8]
         ];
-        props.forEach(([px, pz, url], i) => {
+        props.forEach(([px, pz, url, rot], i) => {
           loadGlbCached(url).then((tpl) => {
             if (!tpl || this.arena !== curA || !this.outerDecorGroup) return;
             const pr = tpl.clone(true);
-            const isBarrel = url.includes('barrel');
-            const isCrate = url.includes('crate');
-            const isDesert = curA === 1;
-            const tint = isDesert ? (isBarrel ? null : isCrate ? 0xA87846 : url.includes('boulder') ? 0x9C7448 : 0xB89464) : null;
-            tunePbrMaterials(pr, isBarrel ? 0.55 : 0.92, isBarrel ? 0.35 : 0.05, true, isDesert ? 0.16 : 0.22, tint);
+            if (url.startsWith('/assets/models/obstacles/')) {
+              const isSandbag = url.includes('sandbag');
+              prepareDesertGlb(pr, {
+                centerXZ: true, alignY: true, uvScale: isSandbag ? 0.65 : 0.45,
+                mapUrl: isSandbag ? '/textures/shared/burlap_sandbag_albedo.webp' : '/textures/desert/cover_albedo.webp',
+                normalUrl: isSandbag ? '/textures/shared/burlap_sandbag_normal.webp' : '/textures/desert/cover_normal.webp',
+                roughness: 0.93, metalness: 0.04, envIntensity: 0.14,
+                tintHex: isSandbag ? 0xC6A06C : 0x9E784C
+              });
+              pr.scale.setScalar(isSandbag ? 1.05 : 1.08);
+            } else {
+              const isBarrel = url.includes('barrel');
+              const isCrate = url.includes('crate');
+              const isDesert = curA === 1;
+              const tint = isDesert ? (isBarrel ? null : isCrate ? 0xA87846 : url.includes('boulder') ? 0x9C7448 : 0xB89464) : null;
+              tunePbrMaterials(pr, isBarrel ? 0.55 : 0.92, isBarrel ? 0.35 : 0.05, true, isDesert ? 0.16 : 0.22, tint);
+              pr.scale.setScalar(isBarrel ? 0.56 : isCrate ? 0.62 : 0.85);
+            }
             pr.position.set(px, 0, pz);
-            pr.rotation.y = i * 1.1;
-            pr.scale.setScalar(isBarrel ? 0.56 : isCrate ? 0.62 : 0.85);
+            pr.rotation.y = rot !== undefined ? rot : i * 1.1;
             this.outerDecorGroup.add(pr);
           });
         });
@@ -1542,21 +1737,61 @@
         '/models/obstacles/hd_wooden_crate_stack.glb':    { sx: 2.28, sz: 1.46, maxY: 0.62 },
         '/models/obstacles/hd_barrel_drum_pair.glb':      { sx: 1.62, sz: 1.01, maxY: 0.58 },
         '/models/obstacles/rock_boulder.glb':             { sx: 1.79, sz: 1.48, maxY: 0.95 },
-        '/models/obstacles/hd_ice_crystal_barricade.glb': { sx: 2.90, sz: 1.48, maxY: 1.0 }
+        '/models/obstacles/hd_ice_crystal_barricade.glb': { sx: 2.90, sz: 1.48, maxY: 1.0 },
+        // New Desert Tactical Obstacle Pack (public/assets/models/obstacles/)
+        '/assets/models/obstacles/desert_bunker_corner.glb': {
+          sx: 3.43, sz: 3.03, maxY: 1.15, desertPack: true, uvScale: 0.42,
+          mapUrl: '/textures/desert/wall_albedo.webp', normalUrl: '/textures/desert/wall_normal.webp',
+          roughness: 0.90, metalness: 0.05, tintHex: 0xC6945A
+        },
+        '/assets/models/obstacles/broken_mudbrick_wall_01.glb': {
+          sx: 4.75, sz: 0.65, maxY: 1.22, desertPack: true, uvScale: 0.45,
+          mapUrl: '/textures/desert/wall_albedo.webp', normalUrl: '/textures/desert/wall_normal.webp',
+          roughness: 0.90, metalness: 0.05, tintHex: 0xC8965C
+        },
+        '/assets/models/obstacles/concrete_barrier.glb': {
+          sx: 2.60, sz: 0.90, maxY: 1.15, desertPack: true, uvScale: 0.52,
+          mapUrl: '/textures/desert/cover_albedo.webp', normalUrl: '/textures/desert/cover_normal.webp',
+          roughness: 0.88, metalness: 0.06, tintHex: 0xB8A68E
+        },
+        '/assets/models/obstacles/sandbag_cluster.glb': {
+          sx: 2.65, sz: 0.57, maxY: 1.18, desertPack: true, uvScale: 0.68,
+          mapUrl: '/textures/shared/burlap_sandbag_albedo.webp', normalUrl: '/textures/shared/burlap_sandbag_normal.webp',
+          roughness: 0.94, metalness: 0.03, tintHex: 0xC6A06C
+        },
+        '/assets/models/obstacles/desert_rock_cluster.glb': {
+          sx: 2.27, sz: 1.34, maxY: 1.25, desertPack: true, uvScale: 0.45,
+          mapUrl: '/textures/desert/cover_albedo.webp', normalUrl: '/textures/desert/cover_normal.webp',
+          roughness: 0.94, metalness: 0.04, tintHex: 0x9C7448
+        }
       };
       const mountHdProp = (url, x, z, targetW, targetD, rotY, fallbackObjs, obGroup, aoParentIdx) => {
         loadGlbCached(url).then((tpl) => {
           if (!tpl || !obGroup || this.arena !== aoParentIdx) return;
           const clone = tpl.clone(true);
-          const isMetalProp = url.includes('barrel');
-          const isDesert = aoParentIdx === 1;
-          const tint = isDesert ? (isMetalProp ? null : url.includes('stone_wall') ? 0xC69258 : url.includes('sandbags') ? 0xC29B64 : url.includes('crate') ? 0x9C6B38 : url.includes('boulder') ? 0x9A7248 : 0xB88A56) : null;
-          tunePbrMaterials(clone, isMetalProp ? 0.55 : 0.92, isMetalProp ? 0.35 : 0.05, true, isDesert ? 0.16 : 0.22, tint);
           const sp = OB_SPECS[url] || { sx: 2.0, sz: 2.0, maxY: 0.95 };
-          const scX = Math.max(0.45, Math.min(isMetalProp ? 0.92 : 2.2, targetW / sp.sx));
-          const scZ = Math.max(0.45, Math.min(isMetalProp ? 0.92 : 2.2, targetD / sp.sz));
-          const scY = Math.max(0.45, Math.min(sp.maxY || 0.95, (scX + scZ) * 0.52));
-          clone.scale.set(scX, scY, scZ);
+          if (sp.desertPack) {
+            prepareDesertGlb(clone, {
+              centerXZ: true, alignY: true,
+              uvScale: sp.uvScale || 0.45,
+              mapUrl: sp.mapUrl, normalUrl: sp.normalUrl,
+              roughness: sp.roughness ?? 0.90, metalness: sp.metalness ?? 0.05,
+              envIntensity: 0.14, tintHex: sp.tintHex ?? 0xC6945A, normalScale: 0.65
+            });
+            const scX = Math.max(0.75, Math.min(1.45, targetW / sp.sx));
+            const scZ = Math.max(0.75, Math.min(1.45, targetD / sp.sz));
+            const scY = Math.max(0.85, Math.min(sp.maxY || 1.2, (scX + scZ) * 0.54));
+            clone.scale.set(scX, scY, scZ);
+          } else {
+            const isMetalProp = url.includes('barrel');
+            const isDesert = aoParentIdx === 1;
+            const tint = isDesert ? (isMetalProp ? null : url.includes('stone_wall') ? 0xC69258 : url.includes('sandbags') ? 0xC29B64 : url.includes('crate') ? 0x9C6B38 : url.includes('boulder') ? 0x9A7248 : 0xB88A56) : null;
+            tunePbrMaterials(clone, isMetalProp ? 0.55 : 0.92, isMetalProp ? 0.35 : 0.05, true, isDesert ? 0.16 : 0.22, tint);
+            const scX = Math.max(0.45, Math.min(isMetalProp ? 0.92 : 2.2, targetW / sp.sx));
+            const scZ = Math.max(0.45, Math.min(isMetalProp ? 0.92 : 2.2, targetD / sp.sz));
+            const scY = Math.max(0.45, Math.min(sp.maxY || 0.95, (scX + scZ) * 0.52));
+            clone.scale.set(scX, scY, scZ);
+          }
           clone.rotation.y = rotY + (sp.rotBase || 0);
           clone.position.set(x, 0, z);
           fallbackObjs.forEach(fb => { fb.visible = false; });
@@ -1572,6 +1807,14 @@
       });
       const capMat = new THREE.MeshStandardMaterial({ color: capColor, roughness: 0.88, flatShading: true });
       const plinthMat = new THREE.MeshStandardMaterial({ color: plinthColor, roughness: 0.94, flatShading: true });
+
+      const DESERT_KIND_URL = {
+        bunker:   '/assets/models/obstacles/desert_bunker_corner.glb',
+        mudbrick: '/assets/models/obstacles/broken_mudbrick_wall_01.glb',
+        concrete: '/assets/models/obstacles/concrete_barrier.glb',
+        sandbag:  '/assets/models/obstacles/sandbag_cluster.glb',
+        rock:     '/assets/models/obstacles/desert_rock_cluster.glb'
+      };
 
       let obSeq = 0;
       for (const o of this.obstacles) {
@@ -1603,7 +1846,7 @@
         if (o.r) {
           const ao = new THREE.Mesh(new THREE.PlaneGeometry(o.r * 3.1, o.r * 3.1), aoMat);
           ao.rotation.x = -Math.PI / 2;
-          ao.position.set(o.x, 0.024, o.z);
+          ao.position.set(o.x, 0.034, o.z);
           const plinth = new THREE.Mesh(new THREE.CylinderGeometry(o.r * 1.04, o.r * 1.1, 0.24, 10), plinthMat);
           plinth.position.set(o.x, 0.12, o.z);
           const m = new THREE.Mesh(new THREE.CylinderGeometry(o.r * 0.86, o.r * 0.96, 1.32, 10), obMat);
@@ -1613,17 +1856,19 @@
           plinth.receiveShadow = m.castShadow = cap.castShadow = m.receiveShadow = cap.receiveShadow = true;
           this.obGroup.add(ao, plinth, m, cap);
 
-          const cUrl = idx === 1
-            ? (obSeq % 2 === 0 ? '/models/obstacles/hd_barrel_drum_pair.glb' : '/models/obstacles/rock_boulder.glb')
-            : idx === 2
-              ? (obSeq % 2 === 0 ? '/models/obstacles/hd_barrel_drum_pair.glb' : '/models/obstacles/hd_wooden_crate_stack.glb')
-              : (obSeq % 3 === 0 ? '/models/obstacles/rock_boulder.glb' : obSeq % 2 === 0 ? '/models/obstacles/hd_wooden_crate_stack.glb' : '/models/obstacles/hd_barrel_drum_pair.glb');
+          const cUrl = (idx === 1 && o.kind && DESERT_KIND_URL[o.kind])
+            ? DESERT_KIND_URL[o.kind]
+            : idx === 1
+              ? '/assets/models/obstacles/desert_rock_cluster.glb'
+              : idx === 2
+                ? (obSeq % 2 === 0 ? '/models/obstacles/hd_barrel_drum_pair.glb' : '/models/obstacles/hd_wooden_crate_stack.glb')
+                : (obSeq % 3 === 0 ? '/models/obstacles/rock_boulder.glb' : obSeq % 2 === 0 ? '/models/obstacles/hd_wooden_crate_stack.glb' : '/models/obstacles/hd_barrel_drum_pair.glb');
           const d = o.r * 2.15;
           mountHdProp(cUrl, o.x, o.z, d, d, (obSeq * 0.9) % Math.PI, [plinth, m, cap], this.obGroup, idx);
         } else {
           const ao = new THREE.Mesh(new THREE.PlaneGeometry(o.hw * 2.65, o.hd * 2.65), aoMat);
           ao.rotation.x = -Math.PI / 2;
-          ao.position.set(o.x, 0.024, o.z);
+          ao.position.set(o.x, 0.034, o.z);
           const plinth = new THREE.Mesh(new THREE.BoxGeometry(o.hw * 2.08, 0.22, o.hd * 2.08), plinthMat);
           plinth.position.set(o.x, 0.11, o.z);
           const m = new THREE.Mesh(new THREE.BoxGeometry(o.hw * 1.94, 1.18, o.hd * 1.94), obMat);
@@ -1636,16 +1881,21 @@
           const isTall = o.hd > o.hw;
           const longSide = (isTall ? o.hd : o.hw) * 2.02;
           const shortSide = (isTall ? o.hw : o.hd) * 2.05;
-          const bUrl = idx === 3
-            ? '/models/obstacles/hd_ice_crystal_barricade.glb'
-            : idx === 4
-              ? (obSeq % 2 === 0 ? '/models/obstacles/hd_fortified_stone_wall.glb' : '/models/obstacles/rock_boulder.glb')
-              : idx === 2
-                ? (longSide > 4.2 ? '/models/obstacles/hd_fortified_stone_wall.glb' : '/models/obstacles/hd_jersey_barrier_city.glb')
-                : idx === 1
-                  ? (obSeq % 2 === 0 ? '/models/obstacles/hd_sandbags_bunker.glb' : '/models/obstacles/hd_fortified_stone_wall.glb')
-                  : (longSide > 4.4 ? '/models/obstacles/hd_fortified_stone_wall.glb' : obSeq % 2 === 0 ? '/models/obstacles/hd_heavy_cover_barrier.glb' : '/models/obstacles/hd_sandbags_bunker.glb');
-          mountHdProp(bUrl, o.x, o.z, longSide, shortSide, isTall ? Math.PI / 2 : 0, [plinth, m, cap], this.obGroup, idx);
+          const bUrl = (idx === 1 && o.kind && DESERT_KIND_URL[o.kind])
+            ? DESERT_KIND_URL[o.kind]
+            : idx === 3
+              ? '/models/obstacles/hd_ice_crystal_barricade.glb'
+              : idx === 4
+                ? (obSeq % 2 === 0 ? '/models/obstacles/hd_fortified_stone_wall.glb' : '/models/obstacles/rock_boulder.glb')
+                : idx === 2
+                  ? (longSide > 4.2 ? '/models/obstacles/hd_fortified_stone_wall.glb' : '/models/obstacles/hd_jersey_barrier_city.glb')
+                  : idx === 1
+                    ? (obSeq % 2 === 0 ? '/assets/models/obstacles/sandbag_cluster.glb' : '/assets/models/obstacles/broken_mudbrick_wall_01.glb')
+                    : (longSide > 4.4 ? '/models/obstacles/hd_fortified_stone_wall.glb' : obSeq % 2 === 0 ? '/models/obstacles/hd_heavy_cover_barrier.glb' : '/models/obstacles/hd_sandbags_bunker.glb');
+          const rotY = o.rot !== undefined ? o.rot : (isTall ? Math.PI / 2 : 0);
+          const targetW = o.kind === 'bunker' ? o.hw * 2.0 : longSide;
+          const targetD = o.kind === 'bunker' ? o.hd * 2.0 : shortSide;
+          mountHdProp(bUrl, o.x, o.z, targetW, targetD, rotY, [plinth, m, cap], this.obGroup, idx);
         }
       }
     }
@@ -1739,6 +1989,7 @@
       field.position.y = -0.325;
       field.receiveShadow = true;
       this.scene.add(field);
+      this.floorMesh = field;
       this.floorMat = fieldMat;
 
       // Central Shallow Water Pond (Meadow arena)
@@ -1946,7 +2197,7 @@
       if (!this.treadPool || this.treadPool.length === 0) return;
       const item = this.treadPool[this.treadCursor];
       this.treadCursor = (this.treadCursor + 1) % this.treadPool.length;
-      item.mesh.position.set(x, 0.028, z);
+      item.mesh.position.set(x, 0.036, z);
       item.mesh.rotation.set(-Math.PI / 2, 0, -hullRot);
       item.mesh.visible = true;
       item.age = 0;
